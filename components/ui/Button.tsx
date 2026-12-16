@@ -11,12 +11,10 @@ interface ButtonProps {
   icon?: React.ReactNode
   loading?: boolean
   ariaLabel?: string
-  // native <button> default; the auth forms submit through it
   type?: 'submit' | 'button'
 }
 
 export function Button({ onClick, href, className, children, varient = 'primary', size = 'md', icon, loading = false, ariaLabel, type = 'submit' }: ButtonProps) {
-  // glass and 3d are custom skins layered on HeroUI
   const variant = varient === 'glass' ? 'ghost' : varient === '3d' ? 'primary' : varient
   const isIconOnly = !!icon && !children
   const classes = `${varient === 'glass' ? 'button--glass' : ''} ${varient === '3d' ? 'button--3d' : ''} ${className ?? ''}`
