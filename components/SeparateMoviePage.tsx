@@ -459,7 +459,7 @@ export function SeparateMoviePage({ contentId, mediaType = "movie" }) {
             <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
               {videoTrailerKey && (
                 <Button
-                  varient="3d"
+                  varient="primary"
                   size="lg"
                   icon="play_arrow"
                   className="w-full sm:w-auto sm:px-7"

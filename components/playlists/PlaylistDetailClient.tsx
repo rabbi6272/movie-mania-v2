@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
-import { Button, Spinner } from "@heroui/react";
+import { Button, Spinner, buttonVariants } from "@heroui/react";
 
 import { getPlaylist, getPlaylistItems, deletePlaylist, updatePlaylist, removeItemFromPlaylist } from "@/hooks/usePlaylistServices";
 import { useAuth } from "@/hooks/useAuth";
@@ -210,7 +210,7 @@ export function PlaylistDetailClient() {
             </p>
             <Link
               href="/search"
-              className="mt-4 text-sm font-semibold text-white bg-gray-900 rounded-full px-5 py-2 hover:bg-gray-800 transition-colors"
+              className={buttonVariants({ size: "md", variant: "primary", className: "mt-4" })}
             >
               Browse movies
             </Link>
