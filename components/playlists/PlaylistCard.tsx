@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
+import { Library, Link2 } from "lucide-react";
 
 import { getPosterURL } from "@/api/tmdb";
 import type { Playlist, PlaylistItem } from "@/types/playlist";
@@ -46,7 +47,7 @@ export function PlaylistCard({
           </div>
         ) : (
           <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#272729] text-[#cccccc]">
-            <span className="material-symbols-outlined text-4xl">video_library</span>
+            <Library className="w-9 h-9" />
             <span className="text-xs mt-1">Empty playlist</span>
           </div>
         )}
@@ -67,7 +68,7 @@ export function PlaylistCard({
         )}
         {playlist.shareToken && (
           <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0066cc] mt-1.5">
-            <span className="material-symbols-outlined text-xs">link</span>
+            <Link2 className="w-3 h-3" />
             Shared
           </span>
         )}

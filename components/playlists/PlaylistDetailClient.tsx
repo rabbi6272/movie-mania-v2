@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import { Button, Spinner, buttonVariants } from "@heroui/react";
+import { ArrowLeft, Library, Link2, ListVideo, Pencil, Share2, Trash2, X } from "lucide-react";
 
 import { getPlaylist, getPlaylistItems, deletePlaylist, updatePlaylist, removeItemFromPlaylist } from "@/hooks/usePlaylistServices";
 import { useAuth } from "@/hooks/useAuth";
@@ -85,7 +86,7 @@ export function PlaylistDetailClient() {
   if (!playlist) {
     return (
       <div className="w-full h-[calc(100vh-70px)] flex flex-col items-center justify-center gap-3">
-        <span className="material-symbols-outlined text-6xl text-[#d2d2d7]">video_library</span>
+        <Library className="w-14 h-14 text-[#d2d2d7]" />
         <h1 className="text-2xl font-semibold tracking-[-0.02em] text-[#1d1d1f]">Playlist not found</h1>
         <p className="text-sm text-[#7a7a7a]">
           It may have been deleted or the link is invalid.
@@ -126,20 +127,20 @@ export function PlaylistDetailClient() {
             onPress={() => router.back()}
             aria-label="Go back"
           >
-            <span className="material-symbols-outlined">arrow_back</span>
+            <ArrowLeft className="w-5 h-5" />
           </Button>
 
           <div className="relative rounded-[18px] border border-[#e0e0e0] bg-white mt-4 overflow-hidden">
             <div className="p-5 md:p-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-[#7a7a7a]">video_library</span>
+                  <Library className="w-5 h-5 text-[#7a7a7a] shrink-0" />
                   <h1 className="text-2xl md:text-3xl text-[#1d1d1f] font-semibold tracking-[-0.02em] truncate">
                     {playlist.name}
                   </h1>
                   {playlist.shareToken && (
                     <span className="flex items-center gap-1 text-[11px] font-semibold text-[#0066cc] bg-[#f5f5f7] border border-[#e0e0e0] px-2.5 py-0.5 rounded-full">
-                      <span className="material-symbols-outlined text-xs">link</span>
+                      <Link2 className="w-3 h-3" />
                       Shared
                     </span>
                   )}
@@ -155,15 +156,15 @@ export function PlaylistDetailClient() {
               {isOwner && (
                 <div className="flex items-center gap-2 flex-wrap shrink-0">
                   <Button onPress={() => setIsShareOpen(true)}>
-                    <span className="material-symbols-outlined">share</span>
+                    <Share2 className="w-4 h-4" />
                     Share
                   </Button>
                   <Button variant="secondary" onPress={() => setIsEditOpen(true)}>
-                    <span className="material-symbols-outlined">edit</span>
+                    <Pencil className="w-4 h-4" />
                     Edit
                   </Button>
                   <Button variant="danger-soft" onPress={() => setIsDeleteOpen(true)}>
-                    <span className="material-symbols-outlined">delete</span>
+                    <Trash2 className="w-4 h-4" />
                     Delete
                   </Button>
                 </div>
@@ -193,7 +194,7 @@ export function PlaylistDetailClient() {
                     {removingItem === item.id ? (
                       <Spinner size="sm" color="current" />
                     ) : (
-                      <span className="material-symbols-outlined text-[15px]">close</span>
+                      <X className="w-3.5 h-3.5" />
                     )}
                   </Button>
                 )}
@@ -202,7 +203,7 @@ export function PlaylistDetailClient() {
           </div>
         ) : (
           <div className="w-full py-16 flex flex-col items-center justify-center text-center">
-            <span className="material-symbols-outlined text-5xl text-[#d2d2d7]">playlist_play</span>
+            <ListVideo className="w-12 h-12 text-[#d2d2d7]" />
             <h2 className="text-lg font-semibold tracking-[-0.02em] text-[#1d1d1f] mt-3">This playlist is empty</h2>
             <p className="text-sm text-[#7a7a7a] mt-1 max-w-xs">
               Find movies in the search page and use &ldquo;Add to Playlist&rdquo; to fill it up.

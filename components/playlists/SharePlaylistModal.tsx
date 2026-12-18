@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { Button, Input, Spinner } from "@heroui/react";
 import { useQueryClient } from "@tanstack/react-query";
+import { Check, Copy, Link2, Link2Off, Share2 } from "lucide-react";
 
 import { useAuth } from "@/hooks/useAuth";
 import {
@@ -122,21 +123,19 @@ export function SharePlaylistModal({
               className="flex-1 truncate"
             />
             <Button onPress={handleCopy}>
-              <span className="material-symbols-outlined">
-                {isCopied ? "check" : "content_copy"}
-              </span>
+              {isCopied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
               {isCopied ? "Copied" : "Copy"}
             </Button>
           </div>
           <Button onPress={handleRevoke} variant="danger-soft" fullWidth>
-            <span className="material-symbols-outlined">link_off</span>
+            <Link2Off className="w-4 h-4" />
             Revoke link
           </Button>
         </div>
       ) : (
         <div className="space-y-4 py-2 text-center">
           <span className="inline-flex items-center justify-center h-14 w-14 rounded-full bg-gray-100 text-gray-500">
-            <span className="material-symbols-outlined text-3xl">share</span>
+            <Share2 className="w-7 h-7" />
           </span>
           <p className="text-sm text-gray-600">
             Generate a link to share this playlist with anyone.
@@ -145,7 +144,7 @@ export function SharePlaylistModal({
             {isGenerating ? (
               <Spinner size="sm" color="current" />
             ) : (
-              <span className="material-symbols-outlined">link</span>
+              <Link2 className="w-4 h-4" />
             )}
             Generate share link
           </Button>

@@ -3,6 +3,7 @@ import { useParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
+import { Globe, Link2Off, ListVideo, Share2 } from "lucide-react";
 
 import { getSharedPlaylist } from "@/hooks/useShareServices";
 import { getPosterURL } from "@/api/tmdb";
@@ -32,7 +33,7 @@ export function SharedPlaylistClient() {
   if (isError || !shared) {
     return (
       <div className="w-full h-[calc(100vh-70px)] flex flex-col items-center justify-center text-center px-4">
-        <span className="material-symbols-outlined text-6xl text-[#d2d2d7]">link_off</span>
+        <Link2Off className="w-14 h-14 text-[#d2d2d7]" />
         <h1 className="text-2xl font-semibold tracking-[-0.02em] text-[#1d1d1f] mt-2">Playlist not found</h1>
         <p className="text-sm text-[#7a7a7a] mt-1">
           This share link is invalid or has been revoked.
@@ -69,7 +70,7 @@ export function SharedPlaylistClient() {
         <div className="relative z-10 -mt-20 md:-mt-28 mx-auto max-w-6xl px-4 md:px-8">
           <div className="relative rounded-[18px] border border-[#e0e0e0] bg-white mt-4 overflow-hidden p-5 md:p-6">
             <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-[#0066cc]">public</span>
+              <Globe className="w-5 h-5 text-[#0066cc] shrink-0" />
               <h1 className="text-2xl md:text-3xl text-[#1d1d1f] font-semibold tracking-[-0.02em] truncate">
                 {playlist.name}
               </h1>
@@ -78,7 +79,7 @@ export function SharedPlaylistClient() {
               <p className="text-sm text-[#7a7a7a] mt-1">{playlist.description}</p>
             )}
             <p className="text-xs text-[#7a7a7a] font-normal mt-2 flex items-center gap-1.5">
-              <span className="material-symbols-outlined text-sm">share</span>
+              <Share2 className="w-3.5 h-3.5" />
               Shared playlist · {items.length} {items.length === 1 ? "title" : "titles"}
             </p>
           </div>
@@ -95,7 +96,7 @@ export function SharedPlaylistClient() {
           </div>
         ) : (
           <div className="w-full py-16 flex flex-col items-center justify-center text-center">
-            <span className="material-symbols-outlined text-5xl text-[#d2d2d7]">playlist_play</span>
+            <ListVideo className="w-12 h-12 text-[#d2d2d7]" />
             <h2 className="text-lg font-semibold tracking-[-0.02em] text-[#1d1d1f] mt-3">This playlist is empty</h2>
           </div>
         )}

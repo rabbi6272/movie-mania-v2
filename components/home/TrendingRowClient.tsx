@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { Flame } from "lucide-react";
 
 import { Button } from "../ui/Button";
 
@@ -25,7 +26,7 @@ export function TrendingRowClient({
     <section className="w-full mx-auto px-4 md:px-6 mt-8 lg:mt-10">
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-[#1d1d1f] font-semibold tracking-[-0.02em] text-xl md:text-[28px] leading-[1.14] flex items-center gap-2">
-          <span className="material-symbols-outlined text-[#7a7a7a]">local_fire_department</span>
+          <Flame className="w-5 h-5 text-[#7a7a7a]" />
           Trending Now
         </h2>
         <div className="flex items-center gap-1 bg-white border border-[#e0e0e0] rounded-full p-1">

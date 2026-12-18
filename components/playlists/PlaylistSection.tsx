@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { Library } from "lucide-react";
 
 import { getPlaylists, getPlaylistItems } from "@/hooks/usePlaylistServices";
 import type { PlaylistItem } from "@/types/playlist";
@@ -55,7 +56,7 @@ export function PlaylistSection({ userID }: { userID: string | null }) {
     <section className="w-full mt-1 px-2 md:px-4">
       <div className="flex items-center justify-between mb-3">
         <h2 className="text-[#1d1d1f] font-semibold tracking-[-0.02em] text-lg md:text-xl flex items-center gap-2">
-          <span className="material-symbols-outlined text-[#7a7a7a]">video_library</span>
+          <Library className="w-5 h-5 text-[#7a7a7a]" />
           My Playlists
         </h2>
 
@@ -73,7 +74,7 @@ export function PlaylistSection({ userID }: { userID: string | null }) {
         </div>
       ) : playlists.length === 0 ? (
         <div className="w-full py-10 flex flex-col items-center justify-center text-center rounded-[18px] border border-[#e0e0e0] bg-white">
-          <span className="material-symbols-outlined text-4xl text-[#d2d2d7]">video_library</span>
+          <Library className="w-10 h-10 text-[#d2d2d7]" />
           <p className="text-sm text-[#7a7a7a] mt-2">No playlists yet</p>
           <Button
             varient="primary"

@@ -2,6 +2,7 @@
 import { useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { Avatar, Button, Dropdown } from "@heroui/react";
+import { LogIn, LogOut, User } from "lucide-react";
 
 import { useAuth } from "@/hooks/useAuth";
 
@@ -87,19 +88,19 @@ export function UserAvatar({
         </Dropdown.Trigger>
       ) : (
         <Button variant="ghost" isIconOnly aria-label="Account menu" className="text-gray-900">
-          <span className="material-symbols-outlined">person</span>
+          <User className="w-5 h-5" />
         </Button>
       )}
       <Dropdown.Popover className="min-w-30 lg:min-w-40">
         <Dropdown.Menu onAction={(key) => (key === "logout" ? logout() : router.push("/login"))}>
           {isAuthenticated ? (
             <Dropdown.Item id="logout" textValue="Logout" className={itemClass}>
-              <span className="material-symbols-outlined text-[18px]">logout</span>
+              <LogOut className="w-4 h-4" />
               Logout
             </Dropdown.Item>
           ) : (
             <Dropdown.Item id="login" textValue="Login" className={itemClass}>
-              <span className="material-symbols-outlined text-[18px]">login</span>
+              <LogIn className="w-4 h-4" />
               Login
             </Dropdown.Item>
           )}
