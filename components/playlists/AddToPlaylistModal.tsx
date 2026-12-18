@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import { Button, Spinner } from "@heroui/react";
+import { Check, ListVideo, Plus } from "lucide-react";
 
 import { useAuth } from "@/hooks/useAuth";
 import {
@@ -115,9 +116,7 @@ export function AddToPlaylistModal({
                     className="justify-between gap-3 px-3.5 rounded-lg font-normal"
                   >
                     <span className="flex items-center gap-2.5 min-w-0">
-                      <span className="material-symbols-outlined text-gray-400 text-xl">
-                        playlist_play
-                      </span>
+                      <ListVideo className="w-5 h-5 text-gray-400 shrink-0" />
                       <span className="text-gray-900 font-medium truncate">
                         {playlist.name}
                       </span>
@@ -132,9 +131,7 @@ export function AddToPlaylistModal({
                           : "bg-gray-100 text-gray-500"
                       }`}
                     >
-                      <span className="material-symbols-outlined text-sm">
-                        {isAdded ? "check" : "add"}
-                      </span>
+                      {isAdded ? <Check className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
                       {isAdded ? "Added" : "Add"}
                     </span>
                   </Button>
@@ -151,7 +148,7 @@ export function AddToPlaylistModal({
         onPress={() => setIsCreateOpen(true)}
         className="mt-4"
       >
-        <span className="material-symbols-outlined">add</span>
+        <Plus className="w-4 h-4" />
         New playlist
       </Button>
 

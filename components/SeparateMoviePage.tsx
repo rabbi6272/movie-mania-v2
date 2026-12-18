@@ -6,6 +6,22 @@ import { useRouter } from "next/navigation";
 
 import toast from "react-hot-toast";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  ArrowLeft,
+  BookmarkCheck,
+  BookmarkPlus,
+  Calendar,
+  CheckCircle2,
+  Clock,
+  Eye,
+  Image as ImageIcon,
+  Languages,
+  ListPlus,
+  ListVideo,
+  Play,
+  Trash2,
+  Tv,
+} from "lucide-react";
 
 import { addMovie, updateMovie, deleteMovie } from "@/hooks/useMoviesServices";
 import { useMovieStore } from "@/store/store";
@@ -243,9 +259,9 @@ export function SeparateMoviePage({ contentId, mediaType = "movie" }) {
   }
 
   return (
-    <div className="w-full min-h-[calc(100vh-102px)] bg-gray-50">
+    <div className="w-full min-h-[calc(100vh-102px)] bg-[#f5f5f7]">
       {/* Backdrop Hero */}
-      <div className="relative w-full h-[40vh] md:h-[50vh] lg:h-[60vh] overflow-hidden">
+      <div className="relative w-full h-[40vh] md:h-[50vh] lg:h-[60vh] overflow-hidden bg-black">
         {backdropURL ? (
           <Image
             fill
@@ -256,17 +272,17 @@ export function SeparateMoviePage({ contentId, mediaType = "movie" }) {
             priority
           />
         ) : (
-          <div className="w-full h-full bg-linear-to-br from-gray-800 to-gray-900" />
+          <div className="w-full h-full bg-[#272729]" />
         )}
-        {/* Gradient overlays */}
-        <div className="absolute bottom-0 h-[20%] md:h-[30%] w-full bg-linear-to-t from-white/40 to-transparent" />
+        {/* Subtle parchment fade at bottom edge */}
+        <div className="absolute bottom-0 h-[22%] md:h-[30%] w-full bg-linear-to-t from-[#f5f5f7] to-transparent" />
         {/* <div className="absolute inset-0 blur-sm" /> */}
 
         {/* Top bar */}
         <div className="absolute top-0 left-0 right-0 p-3 md:p-5 flex items-center justify-between">
           <Button
             varient="glass"
-            icon="arrow_back"
+            icon={<ArrowLeft className="w-5 h-5" />}
             ariaLabel="Go back"
             onClick={() => router.back()}
           />
@@ -274,7 +290,7 @@ export function SeparateMoviePage({ contentId, mediaType = "movie" }) {
           {savedMovie && (
             <Button
               varient="glass"
-              icon="delete"
+              icon={<Trash2 className="w-5 h-5" />}
               ariaLabel="Remove from library"
               className="hover:bg-red-500/80"
               onClick={handleDelete}
@@ -288,7 +304,7 @@ export function SeparateMoviePage({ contentId, mediaType = "movie" }) {
         <div className="flex flex-col md:flex-row gap-6 md:gap-8 lg:gap-10">
           {/* Poster */}
           <div className="w-54 md:w-60 lg:w-68 shrink-0 mx-auto md:mx-0">
-            <div className="relative md:sticky md:top-0 aspect-2/3 rounded-xl overflow-hidden shadow-xl ring-1 ring-black/10">
+            <div className="relative md:sticky md:top-0 aspect-2/3 rounded-[18px] overflow-hidden shadow-[3px_5px_30px_0_rgba(0,0,0,0.22)] ring-1 ring-black/8">
               {posterURL ? (
                 <Image
                   fill
@@ -299,8 +315,8 @@ export function SeparateMoviePage({ contentId, mediaType = "movie" }) {
                   priority
                 />
               ) : (
-                <div className="w-full h-full bg-gray-200 flex items-center justify-center text-gray-400">
-                  <span className="material-symbols-outlined text-5xl">image</span>
+                <div className="w-full h-full bg-[#e0e0e0] flex items-center justify-center text-[#7a7a7a]">
+                  <ImageIcon className="w-12 h-12" />
                 </div>
               )}
             </div>
@@ -310,11 +326,11 @@ export function SeparateMoviePage({ contentId, mediaType = "movie" }) {
           <div className=" flex-1 pt-2 sm:pt-8 md:pt-16 ">
             {/* Title + badge */}
             <div className="relative">
-              <h1 className="text-center md:text-left text-3xl md:text-4xl lg:text-5xl text-black font-nunito font-bold leading-tight">
+              <h1 className="text-center md:text-left text-3xl md:text-4xl lg:text-5xl text-[#1d1d1f] font-semibold tracking-[-0.02em] leading-[1.1]">
                 {title}
               </h1>
               {mediaType === "tv" && (
-                <span className="absolute -top-6 right-6 bg-black text-white text-xs font-bold px-2.5 py-1 rounded-full mt-1.5 uppercase tracking-wide">
+                <span className="absolute -top-6 right-6 bg-[#1d1d1f] text-white text-xs font-semibold px-2.5 py-1 rounded-full mt-1.5 uppercase tracking-wide">
                   TV Series
                 </span>
               )}
@@ -322,37 +338,33 @@ export function SeparateMoviePage({ contentId, mediaType = "movie" }) {
 
             {/* Tagline */}
             {tagline && (
-              <p className="text-gray-600 italic text-sm md:text-base mt-1.5">
+              <p className="text-[#7a7a7a] italic text-sm md:text-base mt-2">
                 &ldquo;{tagline}&rdquo;
               </p>
             )}
 
             {/* Meta row */}
-            <div className="flex items-center flex-wrap gap-2 md:gap-3 mt-4">
+            <div className="flex items-center flex-wrap gap-2 md:gap-2.5 mt-4">
               {/* Rating */}
               {content.vote_average > 0 && (
-                <div className="flex items-center gap-1.5 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-full">
-                  <span className="text-amber-500 text-md">★</span>
-                  <span className="text-amber-700 font-bold text-sm">{rating}</span>
+                <div className="flex items-center gap-1.5 bg-white border border-[#e0e0e0] px-3 py-1.5 rounded-full">
+                  <span className="text-[#1d1d1f] text-sm">★</span>
+                  <span className="text-[#1d1d1f] font-semibold text-sm">{rating}</span>
                 </div>
               )}
 
               {/* Year */}
-              <div className="flex items-center gap-1.5 bg-gray-100 px-3 py-1.5 rounded-full">
-                <span className="material-symbols-outlined text-gray-500 text-base">
-                  calendar_today
-                </span>
-                <span className="text-gray-600 font-medium text-sm">{year}</span>
+              <div className="flex items-center gap-1.5 bg-white border border-[#e0e0e0] px-3 py-1.5 rounded-full">
+                <Calendar className="w-4 h-4 text-[#7a7a7a]" />
+                <span className="text-[#333333] font-normal text-sm">{year}</span>
               </div>
 
               {/* Runtime / Seasons */}
               {mediaType === "movie" ? (
                 content.runtime > 0 && (
-                  <div className="flex items-center gap-1.5 bg-gray-100 px-3 py-1.5 rounded-full">
-                    <span className="material-symbols-outlined text-gray-500 text-base">
-                      schedule
-                    </span>
-                    <span className="text-gray-600 font-medium text-sm">
+                  <div className="flex items-center gap-1.5 bg-white border border-[#e0e0e0] px-3 py-1.5 rounded-full">
+                    <Clock className="w-4 h-4 text-[#7a7a7a]" />
+                    <span className="text-[#333333] font-normal text-sm">
                       {Math.floor(content.runtime / 60)}h {content.runtime % 60}m
                     </span>
                   </div>
@@ -360,21 +372,17 @@ export function SeparateMoviePage({ contentId, mediaType = "movie" }) {
               ) : (
                 <>
                   {content.number_of_seasons > 0 && (
-                    <div className="flex items-center gap-1.5 bg-gray-100 px-3 py-1.5 rounded-full">
-                      <span className="material-symbols-outlined text-gray-500 text-base">
-                        tv
-                      </span>
-                      <span className="text-gray-600 font-medium text-sm">
+                    <div className="flex items-center gap-1.5 bg-white border border-[#e0e0e0] px-3 py-1.5 rounded-full">
+                      <Tv className="w-4 h-4 text-[#7a7a7a]" />
+                      <span className="text-[#333333] font-normal text-sm">
                         {content.number_of_seasons} Season{content.number_of_seasons !== 1 ? "s" : ""}
                       </span>
                     </div>
                   )}
                   {content.number_of_episodes > 0 && (
-                    <div className="flex items-center gap-1.5 bg-gray-100 px-3 py-1.5 rounded-full">
-                      <span className="material-symbols-outlined text-gray-500 text-base">
-                        playlist_play
-                      </span>
-                      <span className="text-gray-600 font-medium text-sm">
+                    <div className="flex items-center gap-1.5 bg-white border border-[#e0e0e0] px-3 py-1.5 rounded-full">
+                      <ListVideo className="w-4 h-4 text-[#7a7a7a]" />
+                      <span className="text-[#333333] font-normal text-sm">
                         {content.number_of_episodes} Episodes
                       </span>
                     </div>
@@ -384,11 +392,9 @@ export function SeparateMoviePage({ contentId, mediaType = "movie" }) {
 
               {/* Language */}
               {content.original_language && (
-                <div className="flex items-center gap-1.5 bg-gray-100 px-3 py-1.5 rounded-full">
-                  <span className="material-symbols-outlined text-gray-500 text-base">
-                    translate
-                  </span>
-                  <span className="text-gray-600 font-medium text-sm uppercase">
+                <div className="flex items-center gap-1.5 bg-white border border-[#e0e0e0] px-3 py-1.5 rounded-full">
+                  <Languages className="w-4 h-4 text-[#7a7a7a]" />
+                  <span className="text-[#333333] font-normal text-sm uppercase">
                     {content.original_language}
                   </span>
                 </div>
@@ -401,7 +407,7 @@ export function SeparateMoviePage({ contentId, mediaType = "movie" }) {
                 {genres.map((g) => (
                   <span
                     key={g.id}
-                    className="bg-gray-900 text-white text-xs font-semibold px-3 py-1.5 rounded-full"
+                    className="bg-[#1d1d1f] text-white text-xs font-normal px-3 py-1.5 rounded-full"
                   >
                     {g.name}
                   </span>
@@ -413,42 +419,42 @@ export function SeparateMoviePage({ contentId, mediaType = "movie" }) {
             <div className="flex flex-wrap gap-x-6 gap-y-1 mt-4 text-sm">
               {creator && (
                 <div>
-                  <span className="text-gray-400">{mediaType === "tv" ? "Created by" : "Director"}:</span>{" "}
-                  <span className="text-gray-700 font-medium">{creator}</span>
+                  <span className="text-[#7a7a7a]">{mediaType === "tv" ? "Created by" : "Director"}:</span>{" "}
+                  <span className="text-[#1d1d1f] font-semibold">{creator}</span>
                 </div>
               )}
               {mediaType === "tv" && content.networks?.length > 0 && (
                 <div>
-                  <span className="text-gray-400">Network:</span>{" "}
-                  <span className="text-gray-700 font-medium">
+                  <span className="text-[#7a7a7a]">Network:</span>{" "}
+                  <span className="text-[#1d1d1f] font-semibold">
                     {content.networks.map((n) => n.name).join(", ")}
                   </span>
                 </div>
               )}
               {mediaType === "tv" && content.status && (
                 <div>
-                  <span className="text-gray-400">Status:</span>{" "}
-                  <span className={`font-medium ${content.status === "Returning Series"
-                    ? "text-green-600"
+                  <span className="text-[#7a7a7a]">Status:</span>{" "}
+                  <span className={`font-semibold ${content.status === "Returning Series"
+                    ? "text-[#0066cc]"
                     : content.status === "Ended"
-                      ? "text-gray-500"
-                      : "text-gray-700"
+                      ? "text-[#7a7a7a]"
+                      : "text-[#1d1d1f]"
                     }`}>
                     {content.status}
                   </span>
                 </div>
               )}
               <div>
-                <span className="text-gray-400">Released:</span>{" "}
-                <span className="text-gray-700 font-medium">{releaseDate}</span>
+                <span className="text-[#7a7a7a]">Released:</span>{" "}
+                <span className="text-[#1d1d1f] font-semibold">{releaseDate}</span>
               </div>
             </div>
 
             {/* Overview */}
             {content.overview && (
               <div className="mt-6">
-                <h3 className="text-gray-900 font-bold text-base mb-2">Overview</h3>
-                <p className="text-gray-600 leading-relaxed text-sm md:text-base">
+                <h3 className="text-[#1d1d1f] font-semibold tracking-[-0.015em] text-base mb-2">Overview</h3>
+                <p className="text-[#333333] leading-[1.47] text-[17px]">
                   {content.overview}
                 </p>
               </div>
@@ -459,9 +465,9 @@ export function SeparateMoviePage({ contentId, mediaType = "movie" }) {
             <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
               {videoTrailerKey && (
                 <Button
-                  varient="3d"
+                  varient="primary"
                   size="lg"
-                  icon="play_arrow"
+                  icon={<Play className="w-5 h-5 fill-current" />}
                   className="w-full sm:w-auto sm:px-7"
                   onClick={() => setShowTrailer(true)}
                 >
@@ -473,7 +479,7 @@ export function SeparateMoviePage({ contentId, mediaType = "movie" }) {
                 <Button
                   size="md"
                   varient={isWatchlisted ? "primary" : "outline"}
-                  icon={isWatchlisted ? "bookmark_added" : "bookmark_add"}
+                  icon={isWatchlisted ? <BookmarkCheck className="w-4 h-4" /> : <BookmarkPlus className="w-4 h-4" />}
                   loading={isLoading}
                   className={`w-full sm:w-auto !px-2.5 sm:!px-6 !text-xs sm:!text-sm min-w-0 ${isWatchlisted ? "button--watchlisted" : ""}`}
                   onClick={handleAddToWatchlist}
@@ -484,7 +490,7 @@ export function SeparateMoviePage({ contentId, mediaType = "movie" }) {
                 <Button
                   size="md"
                   varient={isWatched ? "primary" : "outline"}
-                  icon={isWatched ? "check_circle" : "visibility"}
+                  icon={isWatched ? <CheckCircle2 className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   loading={isLoading2}
                   className={`w-full sm:w-auto !px-2.5 sm:!px-6 !text-xs sm:!text-sm min-w-0 ${isWatched ? "button--watched" : ""}`}
                   onClick={handleAddToWatched}
@@ -495,7 +501,7 @@ export function SeparateMoviePage({ contentId, mediaType = "movie" }) {
                 <Button
                   size="md"
                   varient="outline"
-                  icon="playlist_add"
+                  icon={<ListPlus className="w-5 h-5" />}
                   ariaLabel="Add to playlist"
                   className="shrink-0"
                   onClick={handleOpenPlaylistModal}

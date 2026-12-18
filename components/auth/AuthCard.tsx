@@ -15,6 +15,7 @@ import {
 } from "@heroui/react";
 
 import { Button } from "@/components/ui/Button";
+import { Eye, EyeOff } from "lucide-react";
 
 const linkClass = linkVariants().base();
 
@@ -43,35 +44,35 @@ export function AuthCard({
 }) {
   return (
     <div className="flex items-center justify-center min-h-[calc(100vh-70px-32px)] px-4 py-8">
-      <Card className="w-full max-w-sm p-6 md:p-7 rounded-3xl shadow-xl">
+      <Card className="w-full max-w-sm p-6 md:p-7 rounded-[18px] border border-[#e0e0e0] bg-white shadow-none">
         <Card.Header className="items-center text-center gap-1">
-          <Card.Title className="text-2xl font-nunito font-bold text-gray-900">{title}</Card.Title>
-          <Card.Description className="text-sm text-gray-500">{description}</Card.Description>
+          <Card.Title className="text-2xl font-semibold tracking-[-0.02em] text-[#1d1d1f]">{title}</Card.Title>
+          <Card.Description className="text-sm text-[#7a7a7a]">{description}</Card.Description>
         </Card.Header>
 
         <Card.Content>
           <Form onSubmit={onSubmit} className="flex flex-col gap-4">
             {children}
-            <Button size="md" className="w-full mt-1" loading={isLoading}>
+            <Button size="md" className="w-full mt-1 font-semibold" loading={isLoading}>
               {submitLabel}
             </Button>
           </Form>
 
           <div className="flex items-center gap-3 my-5">
             <Separator className="flex-1" />
-            <span className="text-xs text-gray-400 whitespace-nowrap">or continue with</span>
+            <span className="text-xs text-[#7a7a7a] whitespace-nowrap">or continue with</span>
             <Separator className="flex-1" />
           </div>
 
-          <Button type="button" varient="outline" onClick={onGoogle} className="w-full">
+          <Button type="button" varient="secondary" onClick={onGoogle} className="w-full">
             <GoogleIcon />
             Continue with Google
           </Button>
         </Card.Content>
 
-        <Card.Footer className="justify-center text-sm text-gray-500 gap-1">
+        <Card.Footer className="justify-center text-sm text-[#7a7a7a] gap-1">
           {footerText}
-          <NextLink href={footerHref} className={linkClass}>
+          <NextLink href={footerHref} className={`${linkClass} text-[#0066cc] hover:underline`}>
             {footerLinkLabel}
           </NextLink>
         </Card.Footer>
@@ -135,7 +136,7 @@ export function AuthPasswordField({
             aria-label={visible ? "Hide password" : "Show password"}
             onPress={() => setVisible((v) => !v)}
           >
-            <span className="material-symbols-outlined">{visible ? "visibility" : "visibility_off"}</span>
+            {visible ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
           </HeroButton>
         </InputGroup.Suffix>
       </InputGroup>

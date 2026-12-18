@@ -8,7 +8,6 @@ import { Analytics } from "@vercel/analytics/next";
 import Navbar from "@/components/navbar";
 import Providers from "@/components/Providers";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { nunito } from "./ui/fonts";
 import {
   DEFAULT_OG_IMAGE,
   DEFAULT_TITLE_TEMPLATE,
@@ -90,14 +89,8 @@ const organizationJsonLd = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <head>
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
-        />
-      </head>
       <body
-        className={`${nunito.className} antialiased bg-gray-50 text-gray-700`}
+        className="font-sans antialiased bg-[#f5f5f7] text-[#1d1d1f]"
       >
         <JsonLd data={websiteJsonLd} />
         <JsonLd data={organizationJsonLd} />
@@ -114,15 +107,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {children}
           </main>
 
-          <footer>
-            <p className="text-sm text-gray-500 text-center mt-4 pb-3">
+          <footer className="bg-[#f5f5f7] border-t border-[#e0e0e0] mt-12 py-6">
+            <p className="text-xs tracking-[-0.12px] text-[#7a7a7a] text-center">
               Developed with ❤️ by{" "}
               <Link
                 href={"https://github.com/rabbi6272"}
                 target="_blank"
-                className="hover:underline"
+                className="text-[#0066cc] hover:underline"
               >
-                {" "}
                 Rabbi
               </Link>
             </p>

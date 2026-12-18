@@ -1,224 +1,218 @@
 @import "tailwindcss";
 @import "@heroui/styles";
 
-/* ── Buttons: one size scale and one lighting model for every HeroUI button.
-   Same layer as HeroUI so these win by source order, while Tailwind utilities
-   passed through className still win over both. Order matters: sizes and
-   icon-only must come after the base rule. */
+
 @layer components {
   .button {
-    --button-shadow: none;
-    --button-shadow-hover: var(--button-shadow);
-    --button-shadow-pressed: var(--button-shadow);
-    height: 2.5rem;
-    padding-inline: 1.25rem;
+    height: 2.625rem;
+    padding-inline: 1.375rem;
+    gap: 0.5rem;
     border-radius: 9999px;
-    font-size: 0.875rem;
+    font-size: 1.0625rem;
+    line-height: 1.24;
     font-weight: 600;
-    letter-spacing: -0.005em;
-    box-shadow: var(--button-shadow);
+    letter-spacing: -0.022em;
+    box-shadow: none;
     transition:
-      transform 200ms var(--ease-smooth),
+      transform 140ms cubic-bezier(0.22, 0.9, 0.28, 1),
       background-color 150ms ease,
-      box-shadow 200ms ease,
+      border-color 150ms ease,
       color 150ms ease;
   }
 
-  .button .material-symbols-outlined {
-    font-size: 1.125rem;
+  .button .button__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .button svg {
+    width: 1.125rem;
+    height: 1.125rem;
+    flex-shrink: 0;
   }
 
   .button--sm {
-    height: 2rem;
-    padding-inline: 0.875rem;
-    font-size: 0.8125rem;
+    height: 2.125rem;
+    padding-inline: 0.9375rem;
+    gap: 0.375rem;
+    font-size: 0.875rem;
+    line-height: 1.29;
+    letter-spacing: -0.016em;
   }
 
-  .button--sm .material-symbols-outlined {
-    font-size: 1rem;
+  .button--sm svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .button--md {
+    height: 2.625rem;
+    padding-inline: 1.375rem;
+    gap: 0.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
   }
 
   .button--lg {
-    height: 3rem;
-    padding-inline: 1.5rem;
-    font-size: 0.9375rem;
+    height: 3.125rem;
+    padding-inline: 1.75rem;
+    gap: 0.625rem;
+    font-size: 1.125rem;
+    line-height: 1;
+    letter-spacing: 0;
   }
 
-  .button--lg .material-symbols-outlined {
-    font-size: 1.25rem;
+  .button--lg svg {
+    width: 1.25rem;
+    height: 1.25rem;
   }
 
   .button--icon-only {
-    width: 2.5rem;
+    width: 2.75rem;
+    height: 2.75rem;
     padding-inline: 0;
   }
 
   .button--icon-only.button--sm {
-    width: 2rem;
+    width: 2.125rem;
+    height: 2.125rem;
   }
 
   .button--icon-only.button--lg {
-    width: 3rem;
+    width: 3.125rem;
+    height: 3.125rem;
   }
 
-  /* raised variants lift on hover and settle on press */
-  @media (hover: hover) {
-    .button:hover:not(:disabled, [aria-disabled="true"], [data-pending="true"]) {
-      box-shadow: var(--button-shadow-hover);
-    }
-
-    :is(.button--primary, .button--outline):hover:not(:disabled, [aria-disabled="true"], [data-pending="true"]) {
-      transform: translateY(-1px);
-    }
-
-    .button--3d:hover:not(:disabled, [aria-disabled="true"], [data-pending="true"]) {
-      transform: translateY(-1px);
-    }
+  .button:focus-visible {
+    outline: 2px solid var(--apple-primary-focus);
+    outline-offset: 2px;
   }
 
-  .button:active,
-  .button[data-pressed="true"] {
-    transform: translateY(0) scale(0.97);
-    box-shadow: var(--button-shadow-pressed);
+  .button:is(:active, [data-pressed="true"]:not([aria-expanded="true"])):not(:disabled, [aria-disabled="true"], [data-pending="true"]) {
+    transform: scale(0.95);
   }
 
-  /* 3D push-down translation when clicked / pressed matching Button3DV2 mechanics */
-  .button--3d:active,
-  .button--3d[data-pressed="true"],
-  .button--3d.button--sm:active,
-  .button--3d.button--sm[data-pressed="true"],
-  .button--3d.button--lg:active,
-  .button--3d.button--lg[data-pressed="true"] {
-    transform: translateY(4px) !important;
-    box-shadow: var(--button-shadow-pressed) !important;
-  }
-
-  /* Primary button: Minimal pure black with smooth top highlight and dark shadow */
   .button--primary {
-    --button-bg: #000000;
-    --button-bg-hover: #1f2937;
-    --button-bg-pressed: #111827;
+    --button-bg: var(--apple-primary);
+    --button-bg-hover: var(--apple-primary-focus);
+    --button-bg-pressed: #0055b3;
     --button-fg: #ffffff;
     background-color: var(--button-bg);
     color: var(--button-fg);
-    border: none;
-    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0) 60%);
-    --button-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 1px 2px rgb(0 0 0 / 0.2), 0 4px 12px -4px rgb(0 0 0 / 0.4);
-    --button-shadow-hover: inset 0 1px 0 rgb(255 255 255 / 0.24), 0 2px 4px rgb(0 0 0 / 0.25), 0 8px 18px -4px rgb(0 0 0 / 0.5);
-    --button-shadow-pressed: inset 0 1px 2px rgb(0 0 0 / 0.4);
-  }
-
-  /* 3D button variant: Minimalist monochrome Gray / Black */
-  .button--3d {
-    --button-bg: #1f2937;
-    --button-bg-hover: #374151;
-    --button-bg-pressed: #111827;
-    --button-fg: #ffffff;
-    background-color: var(--button-bg);
-    color: var(--button-fg);
-    background-image: none !important;
-    border-radius: 9999px;
-    border: 1.5px solid #000000 !important;
-    border-bottom: 2px solid #000000 !important;
-    box-shadow: 0 4px 0 0 #000000;
-    --button-shadow: 0 4px 0 0 #000000;
-    --button-shadow-hover: 0 5px 0 0 #000000, 0 8px 16px -4px rgba(0, 0, 0, 0.45);
-    --button-shadow-pressed: 0 0 0 0 #000000;
-    transition: transform 100ms ease, box-shadow 100ms ease, background-color 150ms ease;
-    font-weight: 700;
-    font-size: 0.905rem;
+    border: 1px solid transparent;
   }
 
   .button--outline {
-    --button-bg: var(--color-white);
-    --button-bg-hover: var(--color-gray-50);
-    --button-bg-pressed: var(--color-gray-100);
-    --button-fg: var(--color-gray-900);
-    border: 1px solid rgb(0 0 0 / 0.15);
-    border-color: rgb(0 0 0 / 0.15);
-    --button-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.04), 0 1px 2px rgb(0 0 0 / 0.05);
-    --button-shadow-hover: 0 1px 2px rgb(0 0 0 / 0.06), 0 6px 14px -6px rgb(0 0 0 / 0.15);
-    --button-shadow-pressed: inset 0 1px 2px rgb(0 0 0 / 0.08);
+    --button-bg: transparent;
+    --button-bg-hover: rgb(0 102 204 / 0.06);
+    --button-bg-pressed: rgb(0 102 204 / 0.12);
+    --button-fg: var(--apple-primary);
+    background-color: var(--button-bg);
+    color: var(--button-fg);
+    border: 1px solid var(--apple-primary);
   }
 
   .button--secondary {
-    --button-bg: var(--color-gray-100);
-    --button-bg-hover: var(--color-gray-200);
-    --button-bg-pressed: var(--color-gray-200);
-    --button-fg: var(--color-gray-900);
-    --button-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7), inset 0 0 0 1px rgb(16 24 40 / 0.06);
+    --button-bg: var(--apple-pearl);
+    --button-bg-hover: #ffffff;
+    --button-bg-pressed: var(--apple-parchment);
+    --button-fg: var(--apple-ink-muted-80);
+    background-color: var(--button-bg);
+    color: var(--button-fg);
+    border: 1px solid var(--apple-hairline);
   }
 
   .button--ghost {
-    --button-bg-hover: var(--color-gray-100);
-    --button-bg-pressed: var(--color-gray-200);
-    --button-fg: var(--color-gray-700);
+    --button-bg: transparent;
+    --button-bg-hover: rgb(0 102 204 / 0.08);
+    --button-bg-pressed: rgb(0 102 204 / 0.14);
+    --button-fg: var(--apple-primary);
   }
 
   .button--danger {
-    --button-bg: #111827;
-    --button-bg-hover: #1f2937;
+    --button-bg: var(--apple-ink);
+    --button-bg-hover: var(--apple-ink-muted-80);
     --button-bg-pressed: #000000;
-    --button-fg: var(--color-white);
-    --button-shadow: inset 0 1px 0 rgb(255 255 255 / 0.15), 0 1px 2px rgb(0 0 0 / 0.25);
-    --button-shadow-hover: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 4px 10px -2px rgb(0 0 0 / 0.35);
-    --button-shadow-pressed: inset 0 1px 2px rgb(0 0 0 / 0.3);
+    --button-fg: #ffffff;
+    background-color: var(--button-bg);
+    color: var(--button-fg);
+    border: 1px solid transparent;
   }
 
   .button--danger-soft {
-    --button-bg: var(--color-gray-100);
-    --button-bg-hover: var(--color-gray-200);
-    --button-bg-pressed: var(--color-gray-300);
-    --button-fg: var(--color-gray-800);
-    --button-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1);
+    --button-bg: var(--apple-pearl);
+    --button-bg-hover: #ffffff;
+    --button-bg-pressed: var(--apple-parchment);
+    --button-fg: var(--apple-ink-muted-80);
+    background-color: var(--button-bg);
+    color: var(--button-fg);
+    border: 1px solid var(--apple-hairline);
   }
 
-  /* saved-state toggles on the detail page; minimalist black/gray chips */
-  .button--watchlisted {
-    --button-bg: var(--color-gray-900);
-    --button-bg-hover: var(--color-gray-800);
-    --button-bg-pressed: var(--color-black);
-    --button-fg: var(--color-white);
-    --button-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
-  }
-
+  /* saved-state toggles on the detail page; Apple dark-utility chips */
+  .button--watchlisted,
   .button--watched {
-    --button-bg: var(--color-gray-900);
-    --button-bg-hover: var(--color-gray-800);
-    --button-bg-pressed: var(--color-black);
-    --button-fg: var(--color-white);
-    --button-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+    --button-bg: var(--apple-ink);
+    --button-bg-hover: var(--apple-ink-muted-80);
+    --button-bg-pressed: #000000;
+    --button-fg: #ffffff;
+    background-color: var(--button-bg);
+    color: var(--button-fg);
+    border-color: transparent;
   }
 
-  /* frosted control that sits on top of imagery */
+  /* Apple circular translucent chip that sits over photography */
   .button--glass {
-    --button-bg: rgb(0 0 0 / 0.45);
-    --button-bg-hover: rgb(0 0 0 / 0.65);
-    --button-bg-pressed: rgb(0 0 0 / 0.75);
-    --button-fg: var(--color-white);
-    border: 1px solid rgb(255 255 255 / 0.18);
-    -webkit-backdrop-filter: blur(12px) saturate(140%);
-    backdrop-filter: blur(12px) saturate(140%);
-    --button-shadow: inset 0 1px 0 rgb(255 255 255 / 0.15), 0 4px 16px -4px rgb(0 0 0 / 0.4);
+    --button-bg: var(--apple-chip-translucent);
+    --button-bg-hover: rgb(210 210 215 / 0.84);
+    --button-bg-pressed: rgb(210 210 215 / 0.94);
+    --button-fg: var(--apple-ink);
+    background-color: var(--button-bg);
+    color: var(--button-fg);
+    border: 1px solid rgb(255 255 255 / 0.35);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
   }
 
   .pagination__link[data-active="true"] {
-    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0) 60%);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 4px 12px -4px rgb(0 0 0 / 0.35);
+    background-color: var(--apple-primary);
+    color: #ffffff;
+    box-shadow: none;
   }
 }
 
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --text-color: #ffffff;
-  --backgeound: #171717;
-  --bg: #282c34;
-  --radius: 0.625rem;
-  /* HeroUI accent = pure black primary */
-  --accent: #000000;
-  --accent-hover: #1f2937;
+  --apple-primary: #0066cc;
+  --apple-primary-focus: #0071e3;
+  --apple-primary-on-dark: #2997ff;
+  --apple-ink: #1d1d1f;
+  --apple-ink-muted-80: #333333;
+  --apple-ink-muted-48: #7a7a7a;
+  --apple-divider-soft: #f0f0f0;
+  --apple-hairline: #e0e0e0;
+  --apple-canvas: #ffffff;
+  --apple-parchment: #f5f5f7;
+  --apple-pearl: #fafafc;
+  --apple-tile-1: #272729;
+  --apple-tile-2: #2a2a2c;
+  --apple-tile-3: #252527;
+  --apple-black: #000000;
+  --apple-chip-translucent: rgb(210 210 215 / 0.64);
+  --apple-product-shadow: 3px 5px 30px 0 rgb(0 0 0 / 0.22);
+
+  --text-color: var(--apple-ink);
+  --backgeound: var(--apple-parchment);
+  --bg: var(--apple-parchment);
+  --radius: 1.125rem;
+  /* HeroUI accent = Apple Action Blue */
+  --accent: #0066cc;
+  --accent-hover: #0071e3;
   --accent-foreground: #ffffff;
+  --focus: #0071e3;
 }
 
 ::-webkit-scrollbar {
@@ -226,12 +220,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: #888;
+  background-color: #c7c7cc;
   border-radius: 5px;
 }
 
 ::-webkit-scrollbar-track {
-  background-color: #f1f1f1;
+  background-color: var(--apple-parchment);
 }
 
 .hScreen {
@@ -239,17 +233,23 @@
 }
 
 body {
-  color: var(--text-color);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.47;
+  letter-spacing: -0.022em;
+  background-color: var(--apple-parchment);
+  color: var(--apple-ink);
   margin: 0;
   padding: 0;
 }
 
 
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 11px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
 }
 
 
@@ -293,16 +293,16 @@ body {
 }
 
 .sek {
-  --bg: var(--color-gray-50);
+  --bg: var(--apple-parchment);
   --font-ui: inherit;
-  --ink: var(--color-gray-900);
-  --ink-2: var(--color-gray-700);
-  --ink-3: var(--color-gray-500);
-  --ink-4: var(--color-gray-400);
-  --ink-5: var(--color-gray-400);
-  --ink-rgb: 16 24 40;
-  --pane: var(--color-white);
-  --pane-edge: var(--color-gray-300);
+  --ink: var(--apple-ink);
+  --ink-2: var(--apple-ink-muted-80);
+  --ink-3: var(--apple-ink-muted-48);
+  --ink-4: var(--apple-ink-muted-48);
+  --ink-5: var(--apple-ink-muted-48);
+  --ink-rgb: 0 113 227;
+  --pane: var(--apple-canvas);
+  --pane-edge: rgb(0 0 0 / 0.08);
   --g-blur: 0px;
   --g-sat: 100%;
 }
@@ -454,8 +454,9 @@ body {
   transition: color 200ms ease;
 }
 
-.sek-clear .material-symbols-outlined {
-  font-size: 20px;
+.sek-clear svg {
+  width: 20px;
+  height: 20px;
 }
 
 .sek-clear:hover {
@@ -688,24 +689,24 @@ body {
 }
 
 .gnav-bar {
-  --pane: rgb(255 255 255 / 0.6);
-  --pane-thumb: rgb(16 24 40 / 0.07);
-  --pane-edge: rgb(16 24 40 / 0.1);
-  --ink: var(--color-gray-900);
-  --ink-2: var(--color-gray-700);
-  --ink-3: var(--color-gray-500);
-  --ink-rgb: 16 24 40;
-  --shadow-rgb: 16 24 40;
+  --pane: rgb(245 245 247 / 0.8);
+  --pane-thumb: rgb(29 29 31 / 0.08);
+  --pane-edge: rgb(0 0 0 / 0.08);
+  --ink: var(--apple-ink);
+  --ink-2: var(--apple-ink-muted-80);
+  --ink-3: var(--apple-ink-muted-48);
+  --ink-rgb: 29 29 31;
+  --shadow-rgb: 29 29 31;
   --bar-slot: 40px;
   --bar-gap: 10px;
   --bar-pad: 6px;
-  --g-blur: 10px;
-  --g-sat: 165%;
-  --g-lift: 0.04;
-  --g-edge-hi: 0.6;
-  --g-edge-lo: 0.16;
-  --g-edge-far: 0.3;
-  --g-spec: 0.7;
+  --g-blur: 20px;
+  --g-sat: 180%;
+  --g-lift: 0;
+  --g-edge-hi: 0;
+  --g-edge-lo: 0;
+  --g-edge-far: 0;
+  --g-spec: 0;
 
   display: flex;
   width: 100%;
@@ -714,6 +715,7 @@ body {
   align-items: center;
   padding-inline: clamp(16px, 5vw, 72px);
   border-radius: 0;
+  border-bottom: 1px solid rgb(0 0 0 / 0.08);
   box-sizing: border-box;
   text-decoration: none;
   transition:
@@ -722,20 +724,21 @@ body {
     padding-inline 380ms cubic-bezier(0.32, 0.72, 0.24, 1),
     border-radius 380ms cubic-bezier(0.32, 0.72, 0.24, 1),
     background-color 320ms ease,
-    box-shadow 320ms ease,
+    border-color 320ms ease,
     backdrop-filter 320ms ease;
 }
 
 .gnav-shell[data-scrolled="true"] .gnav-bar {
-  --pane: rgb(255 255 255 / 0.74);
-  --pane-thumb: rgb(16 24 40 / 0.09);
+  --pane: rgb(255 255 255 / 0.84);
+  --pane-thumb: rgb(29 29 31 / 0.08);
   --bar-slot: 34px;
   --g-blur: 20px;
-  --g-lift: 0.14;
+  --g-lift: 0;
 
   max-width: 720px;
   min-height: 56px;
   padding-inline: 14px;
+  border: 1px solid rgb(0 0 0 / 0.08);
   border-radius: 999px;
 }
 

@@ -6,26 +6,26 @@ interface ButtonProps {
   onClick?: () => void
   href?: string
   className?: string
-  varient?: 'primary' | '3d' | 'outline' | 'glass'
+  varient?: 'primary' | 'outline' | 'glass' | 'secondary' | 'ghost' | 'danger' | 'danger-soft'
   size?: 'sm' | 'md' | 'lg'
   icon?: React.ReactNode
   loading?: boolean
   ariaLabel?: string
-  // native <button> default; the auth forms submit through it
   type?: 'submit' | 'button'
 }
 
 export function Button({ onClick, href, className, children, varient = 'primary', size = 'md', icon, loading = false, ariaLabel, type = 'submit' }: ButtonProps) {
-  // glass and 3d are custom skins layered on HeroUI
-  const variant = varient === 'glass' ? 'ghost' : varient === '3d' ? 'primary' : varient
+  const variant = varient === 'glass' ? 'ghost' : varient
   const isIconOnly = !!icon && !children
-  const classes = `${varient === 'glass' ? 'button--glass' : ''} ${varient === '3d' ? 'button--3d' : ''} ${className ?? ''}`
+  const classes = [varient === 'glass' ? 'button--glass' : '', className]
+    .filter(Boolean)
+    .join(' ')
 
   const content = loading ? (
     <Spinner size="sm" color="current" />
   ) : (
     <>
-      {icon && <span className="material-symbols-outlined ">{icon}</span>}
+      {icon && <span className="button__icon">{icon}</span>}
       {children}
     </>)
 

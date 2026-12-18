@@ -28,30 +28,13 @@ export function LoginForm() {
       return;
     }
 
-    const loginPromise = login(email, password).then(() => {
+    login(email, password).then(() => {
+      toast.success("Logged in successfully!");
       router.push("/");
     }).catch((error) => {
+      toast.error(error?.message || "Login failed!");
       console.error(error);
       throw error;
-    });
-
-    toast.promise(loginPromise, {
-      loading: "Logging in...",
-      success: "Logged in successfully!",
-      error: (err) => {
-        const errorMessage =
-          err?.customData?._tokenResponse?.error?.message ||
-          err?.code?.replace("auth/", "").replace(/-/g, "_").toUpperCase() ||
-          err?.message ||
-          "Log in failed!";
-
-        const formattedMessage = errorMessage
-          .replace(/_/g, " ")
-          .toLowerCase()
-          .replace(/^\w/, (c) => c.toUpperCase());
-
-        return formattedMessage;
-      },
     });
   }
 
@@ -62,22 +45,13 @@ export function LoginForm() {
       return;
     }
 
-    const googleLoginPromise = loginWithGoogle().then(() => {
+    loginWithGoogle().then(() => {
+      toast.success("Logged in successfully!");
       router.push("/");
     }).catch((error) => {
+      toast.error(error?.message || "Google sign-in failed!");
       console.error(error);
       throw error;
-    });
-
-    toast.promise(googleLoginPromise, {
-      loading: "Signing in with Google...",
-      success: "Logged in successfully!",
-      error: (err) => {
-        if (err.code === "auth/popup-closed-by-user") {
-          return "Sign-in popup was closed";
-        }
-        return err?.message || "Google sign-in failed!";
-      },
     });
   }
 
@@ -92,19 +66,19 @@ export function LoginForm() {
       footerLinkLabel="Sign up"
       footerHref="/signup"
     >
-        <AuthTextField
-          label="Email"
-          type="email"
-          placeholder="someone@gmail.com"
-          autoComplete="email"
-          value={formData.email}
-          onChange={(email) => setFormData({ ...formData, email })}
-        />
-        <AuthPasswordField
-          autoComplete="current-password"
-          value={formData.password}
-          onChange={(password) => setFormData({ ...formData, password })}
-        />
+      <AuthTextField
+        label="Email"
+        type="email"
+        placeholder="someone@gmail.com"
+        autoComplete="email"
+        value={formData.email}
+        onChange={(email) => setFormData({ ...formData, email })}
+      />
+      <AuthPasswordField
+        autoComplete="current-password"
+        value={formData.password}
+        onChange={(password) => setFormData({ ...formData, password })}
+      />
     </AuthCard>
   );
 }

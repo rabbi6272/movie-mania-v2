@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { Library } from "lucide-react";
 
 import { getPlaylists, getPlaylistItems } from "@/hooks/usePlaylistServices";
 import type { PlaylistItem } from "@/types/playlist";
@@ -11,11 +12,11 @@ import { Button } from "../ui/Button";
 
 function PlaylistSkeleton() {
   return (
-    <div className="rounded-xl border border-gray-200 bg-white overflow-hidden shadow-md animate-pulse">
-      <div className="w-full aspect-16/10 bg-gray-200" />
-      <div className="p-3 space-y-2">
-        <div className="h-3 bg-gray-200 rounded w-3/4" />
-        <div className="h-2.5 bg-gray-200 rounded w-1/2" />
+    <div className="rounded-[18px] border border-[#e0e0e0] bg-white overflow-hidden animate-pulse">
+      <div className="w-full aspect-16/10 bg-[#f5f5f7]" />
+      <div className="p-3.5 space-y-2">
+        <div className="h-3 bg-[#f0f0f0] rounded w-3/4" />
+        <div className="h-2.5 bg-[#f0f0f0] rounded w-1/2" />
       </div>
     </div>
   );
@@ -54,12 +55,12 @@ export function PlaylistSection({ userID }: { userID: string | null }) {
   return (
     <section className="w-full mt-1 px-2 md:px-4">
       <div className="flex items-center justify-between mb-3">
-        <h2 className="text-gray-900 font-nunito font-bold text-lg md:text-xl flex items-center gap-2">
-          <span className="material-symbols-outlined text-gray-500">video_library</span>
+        <h2 className="text-[#1d1d1f] font-semibold tracking-[-0.02em] text-lg md:text-xl flex items-center gap-2">
+          <Library className="w-5 h-5 text-[#7a7a7a]" />
           My Playlists
         </h2>
 
-        <Button varient="3d" onClick={() => setIsCreateOpen(true)} size="md" icon="add">
+        <Button varient="primary" onClick={() => setIsCreateOpen(true)} size="md">
           <span className="hidden sm:inline">Create Playlist</span>
           <span className="sm:hidden">Create</span>
         </Button>
@@ -72,11 +73,11 @@ export function PlaylistSection({ userID }: { userID: string | null }) {
           ))}
         </div>
       ) : playlists.length === 0 ? (
-        <div className="w-full py-8 flex flex-col items-center justify-center text-center rounded-xl border border-dashed border-gray-300 bg-white/60">
-          <span className="material-symbols-outlined text-4xl text-gray-300">video_library</span>
-          <p className="text-sm text-gray-500 mt-2">No playlists yet</p>
+        <div className="w-full py-10 flex flex-col items-center justify-center text-center rounded-[18px] border border-[#e0e0e0] bg-white">
+          <Library className="w-10 h-10 text-[#d2d2d7]" />
+          <p className="text-sm text-[#7a7a7a] mt-2">No playlists yet</p>
           <Button
-            varient="3d"
+            varient="primary"
             onClick={() => setIsCreateOpen(true)}
             size="md"
             className="mt-3"

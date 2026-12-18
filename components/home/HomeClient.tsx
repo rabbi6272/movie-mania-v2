@@ -74,45 +74,45 @@ export function HomeClient({ trending }: { trending: React.ReactNode }) {
   return (
     <>
       <h1 className="sr-only">Your MovieMania watchlist</h1>
-      <div className="w-full py-5 px-4 md:pl-6 flex items-center overflow-x-auto gap-2 md:gap-4 scrollbar-hide">
+      <div className="w-full py-5 px-4 md:pl-6 flex items-center overflow-x-auto gap-2 md:gap-3 scrollbar-hide">
         <Button
           onClick={() => setategoryFilter("all")}
-          varient={categoryFilter === "all" ? "primary" : "outline"}
+          varient={categoryFilter === "all" ? "primary" : "secondary"}
           size="sm">
           All
         </Button>
         <Button
-          varient={categoryFilter === "wantToWatch" ? "primary" : "outline"}
+          varient={categoryFilter === "wantToWatch" ? "primary" : "secondary"}
           size="sm"
           onClick={() => setategoryFilter("wantToWatch")}>
           Want to Watch
         </Button>
         <Button
-          varient={categoryFilter === "watched" ? "primary" : "outline"}
+          varient={categoryFilter === "watched" ? "primary" : "secondary"}
           size="sm"
           onClick={() => setategoryFilter("watched")}>
           Watched
         </Button>
         <Button
-          varient={mediaTypeFilter.includes("movie") ? "primary" : "outline"}
+          varient={mediaTypeFilter.includes("movie") ? "primary" : "secondary"}
           size="sm"
           onClick={() => toggleMediaType("movie")}>
           Movie
         </Button>
         <Button
-          varient={mediaTypeFilter.includes("tv") ? "primary" : "outline"}
+          varient={mediaTypeFilter.includes("tv") ? "primary" : "secondary"}
           size="sm"
           onClick={() => toggleMediaType("tv")}>
           Tv Series
         </Button>
-      </div >
+      </div>
 
       <PlaylistSection userID={userID} />
 
       {savedMovies.length > 0 ? (
         <div className="mt-6">
           <div className="px-2 md:px-4 xl:px-6 mb-2">
-            <p className="text-xs md:text-sm text-gray-600 font-medium">
+            <p className="text-xs md:text-sm text-[#7a7a7a] font-normal tracking-[-0.014em]">
               {savedMovies.length} {savedMovies.length === 1 ? "title" : "titles"} saved
               {watchedCount > 0 && ` · ${watchedCount} watched`}
             </p>

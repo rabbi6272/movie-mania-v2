@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { AlertCircle, SearchX } from "lucide-react";
 
 import { SmallMovieCard } from "@/components/SmallMovieCard";
 import { CardGridSkeleton } from "@/components/ui/CardGridSkeleton";
@@ -94,8 +95,8 @@ export function SearchClient() {
       {/* Searching indicator (keeps previous results visible) */}
       {searchFetching && !searchLoading && (
         <div className="flex justify-center py-3" aria-live="polite">
-          <span className="flex items-center gap-2 text-sm text-gray-700 bg-white border border-gray-200 shadow-sm rounded-full px-5 py-2">
-            <span className="w-4 h-4 border-2 border-gray-300 border-t-gray-600 rounded-full animate-spin" />
+          <span className="flex items-center gap-2 text-sm text-[#1d1d1f] bg-white border border-[#e0e0e0] rounded-full px-5 py-2">
+            <span className="w-4 h-4 border-2 border-[#d2d2d7] border-t-[#0066cc] rounded-full animate-spin" />
             Searching…
           </span>
         </div>
@@ -110,7 +111,7 @@ export function SearchClient() {
       {!searchLoading && searchError && (
         <div className="w-full flex items-center justify-center py-8">
           <div className="flex flex-col items-center gap-3 text-center px-4">
-            <span className="material-symbols-outlined text-4xl text-red-300">error</span>
+            <AlertCircle className="w-10 h-10 text-red-400" />
             <h1 className="text-lg font-semibold text-red-400">
               Something went wrong while searching
             </h1>
@@ -132,14 +133,14 @@ export function SearchClient() {
             Search results for &ldquo;{searchQuery.trim()}&rdquo;
           </h1>
           <div className="flex items-center justify-between px-4 md:px-6 mt-1 mb-2">
-            <p className="text-xs md:text-sm text-gray-500 font-medium">
+            <p className="text-xs md:text-sm text-[#7a7a7a] font-normal">
               {totalResults > 0
                 ? `Found ${totalResults.toLocaleString()} ${totalResults === 1 ? "title" : "titles"
                 }`
                 : "Searching…"}
             </p>
             {mediaFilter !== "all" && filteredMovies.length > 0 && (
-              <p className="text-xs text-gray-400">
+              <p className="text-xs text-[#7a7a7a]">
                 Showing {filteredMovies.length} of {searchedMovies.length} on this page
               </p>
             )}
@@ -169,21 +170,20 @@ export function SearchClient() {
       {/* No results for a query */}
       {!searchLoading && !searchError && hasQuery && !hasResults && (
         <div className="w-full flex flex-col items-center justify-center py-14 px-4 text-center">
-          <span className="material-symbols-outlined text-5xl text-gray-300 mb-3">search_off</span>
-          <h1 className="text-xl md:text-2xl font-semibold text-gray-600">
+          <SearchX className="w-12 h-12 text-[#d2d2d7] mb-3" />
+          <h1 className="text-xl md:text-2xl font-semibold tracking-[-0.02em] text-[#1d1d1f]">
             No results for &ldquo;{searchQuery.trim()}&rdquo;
           </h1>
-          <p className="text-sm text-gray-500 mt-1">
+          <p className="text-sm text-[#7a7a7a] mt-1">
             Check the spelling or try a different search.
           </p>
-          <div className="flex items-center justify-center gap-2 mt-4 max-w-md">
+          <div className="flex flex-wrap items-center justify-center gap-2 mt-4 max-w-md">
             {SUGGESTED_SEARCHES.map((suggestion) => (
               <Button
                 key={suggestion}
                 onClick={() => setSearchQuery(suggestion)}
-                varient="outline"
+                varient="secondary"
                 size="sm"
-                className="bg-white"
               >
                 {suggestion}
               </Button>
@@ -195,8 +195,8 @@ export function SearchClient() {
       {/* Blank query state */}
       {!searchQuery.trim() && (
         <div className="w-full flex flex-col items-center justify-center py-16 px-4 text-center">
-          <h1 className="text-2xl xl:text-3xl font-semibold text-gray-700">Search for movies</h1>
-          <p className="text-sm xl:text-base text-gray-500 mt-1 max-w-full">
+          <h1 className="text-2xl xl:text-[34px] font-semibold tracking-[-0.02em] text-[#1d1d1f]">Search for movies</h1>
+          <p className="text-sm xl:text-[17px] text-[#7a7a7a] mt-2 max-w-full">
             Find your favorite movies and TV shows from millions of titles.
           </p>
         </div>
