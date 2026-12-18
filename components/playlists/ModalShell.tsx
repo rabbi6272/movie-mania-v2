@@ -17,7 +17,7 @@ export function ModalShell({
         <Modal.Dialog aria-label={title}>
           <Modal.CloseTrigger />
           <Modal.Header>
-            <Modal.Heading className="text-lg font-bold text-gray-900 font-nunito">{title}</Modal.Heading>
+            <Modal.Heading className="text-lg font-semibold tracking-[-0.02em] text-[#1d1d1f]">{title}</Modal.Heading>
           </Modal.Header>
           <Modal.Body>{children}</Modal.Body>
         </Modal.Dialog>

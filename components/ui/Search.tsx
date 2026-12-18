@@ -4,6 +4,7 @@
    none was removed because this is a real search on real phones, and
    snug/still now settle after hydration so server HTML matches. */
 import { useEffect, useRef, useState } from "react";
+import { X } from "lucide-react";
 
 /* ══ Seek ═════════════════════════════════════════════════
    A search icon that becomes a search field.
@@ -535,7 +536,7 @@ export function Search({
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => { onChange(""); field.current?.focus(); }}
           >
-            <span className="material-symbols-outlined">close</span>
+            <X className="w-5 h-5" />
           </button>
         )}
 

@@ -25,7 +25,7 @@ export function Button({ onClick, href, className, children, varient = 'primary'
     <Spinner size="sm" color="current" />
   ) : (
     <>
-      {icon && <span className="material-symbols-rounded">{icon}</span>}
+      {icon && <span className="button__icon">{icon}</span>}
       {children}
     </>)
 

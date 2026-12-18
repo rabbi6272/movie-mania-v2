@@ -1,23 +1,24 @@
+import { Film, Search, UserPlus } from "lucide-react";
 import { Button } from "../ui/Button";
 
 export function GuestHeroSection() {
 	return (
-		<section className="w-full py-10 md:py-16 px-4 text-center">
-			<div className="inline-flex items-center justify-center h-16 w-16 rounded-full bg-gray-100 mb-4">
-				<span className="material-symbols-outlined text-4xl text-gray-500">theaters</span>
+		<section className="w-full bg-white border-b border-[#e0e0e0] py-16 md:py-20 px-4 text-center">
+			<div className="inline-flex items-center justify-center h-14 w-14 rounded-full bg-[#f5f5f7] mb-6">
+				<Film className="w-7 h-7 text-[#1d1d1f]" />
 			</div>
-			<h1 className="text-3xl md:text-4xl font-nunito font-bold text-gray-900 leading-tight">
-				Discover movies worth watching
+			<h1 className="text-4xl md:text-[56px] font-semibold tracking-[-0.015em] leading-[1.07] text-[#1d1d1f] max-w-3xl mx-auto">
+				Discover movies worth watching.
 			</h1>
-			<p className="text-sm md:text-base text-gray-500 mt-2 max-w-full mx-auto">
+			<p className="text-lg md:text-[24px] font-normal leading-[1.35] text-[#7a7a7a] mt-4 max-w-2xl mx-auto">
 				Search millions of titles, build your watchlist and share it with friends.
 			</p>
-			<div className="flex items-center justify-center gap-3 mt-6">
+			<div className="flex flex-wrap items-center justify-center gap-3.5 mt-8">
 				<Button
 					href="/search"
 					varient="primary"
 					size="lg"
-					icon="search"
+					icon={<Search className="w-5 h-5" />}
 				>
 					Browse movies
 				</Button>
@@ -25,7 +26,7 @@ export function GuestHeroSection() {
 					href="/signup"
 					varient="outline"
 					size="lg"
-					icon="person_add"
+					icon={<UserPlus className="w-5 h-5" />}
 				>
 					Create account
 				</Button>

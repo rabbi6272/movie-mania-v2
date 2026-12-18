@@ -85,12 +85,12 @@ export function PlaylistDetailClient() {
   if (!playlist) {
     return (
       <div className="w-full h-[calc(100vh-70px)] flex flex-col items-center justify-center gap-3">
-        <span className="material-symbols-outlined text-6xl text-gray-300">video_library</span>
-        <h1 className="text-2xl font-semibold text-gray-600">Playlist not found</h1>
-        <p className="text-sm text-gray-400">
+        <span className="material-symbols-outlined text-6xl text-[#d2d2d7]">video_library</span>
+        <h1 className="text-2xl font-semibold tracking-[-0.02em] text-[#1d1d1f]">Playlist not found</h1>
+        <p className="text-sm text-[#7a7a7a]">
           It may have been deleted or the link is invalid.
         </p>
-        <Link href="/" className="text-sm font-semibold text-gray-800 hover:text-black hover:underline mt-2">
+        <Link href="/" className="text-sm font-semibold text-[#0066cc] hover:underline mt-2">
           Go home
         </Link>
       </div>
@@ -115,7 +115,7 @@ export function PlaylistDetailClient() {
             <div className="absolute inset-0 bg-black/45" />
           </div>
         ) : (
-          <div className="w-full h-[28vh] md:h-[36vh] bg-gradient-to-br from-gray-200 to-gray-300" />
+          <div className="w-full h-[28vh] md:h-[36vh] bg-[#272729]" />
         )}
 
         <div className="relative z-10 -mt-24 md:-mt-32 mx-auto max-w-6xl px-4 md:px-8">
@@ -129,26 +129,25 @@ export function PlaylistDetailClient() {
             <span className="material-symbols-outlined">arrow_back</span>
           </Button>
 
-          <div className="relative rounded-xl shadow-xl ring-1 ring-black/10 bg-white mt-4 overflow-hidden">
-            <div className="absolute top-0 right-0 left-0 h-1.5 bg-gray-900" />
+          <div className="relative rounded-[18px] border border-[#e0e0e0] bg-white mt-4 overflow-hidden">
             <div className="p-5 md:p-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-gray-500">video_library</span>
-                  <h1 className="text-2xl md:text-3xl text-gray-900 font-nunito font-extrabold truncate">
+                  <span className="material-symbols-outlined text-[#7a7a7a]">video_library</span>
+                  <h1 className="text-2xl md:text-3xl text-[#1d1d1f] font-semibold tracking-[-0.02em] truncate">
                     {playlist.name}
                   </h1>
                   {playlist.shareToken && (
-                    <span className="flex items-center gap-1 text-[10px] font-bold text-gray-800 bg-gray-100 border border-gray-300 px-2 py-0.5 rounded-full">
+                    <span className="flex items-center gap-1 text-[11px] font-semibold text-[#0066cc] bg-[#f5f5f7] border border-[#e0e0e0] px-2.5 py-0.5 rounded-full">
                       <span className="material-symbols-outlined text-xs">link</span>
                       Shared
                     </span>
                   )}
                 </div>
                 {playlist.description && (
-                  <p className="text-sm text-gray-500 mt-1">{playlist.description}</p>
+                  <p className="text-sm text-[#7a7a7a] mt-1">{playlist.description}</p>
                 )}
-                <p className="text-xs text-gray-400 font-medium mt-2">
+                <p className="text-xs text-[#7a7a7a] font-normal mt-2">
                   {items.length} {items.length === 1 ? "title" : "titles"}
                 </p>
               </div>
@@ -203,9 +202,9 @@ export function PlaylistDetailClient() {
           </div>
         ) : (
           <div className="w-full py-16 flex flex-col items-center justify-center text-center">
-            <span className="material-symbols-outlined text-5xl text-gray-300">playlist_play</span>
-            <h2 className="text-lg font-semibold text-gray-600 mt-3">This playlist is empty</h2>
-            <p className="text-sm text-gray-400 mt-1 max-w-xs">
+            <span className="material-symbols-outlined text-5xl text-[#d2d2d7]">playlist_play</span>
+            <h2 className="text-lg font-semibold tracking-[-0.02em] text-[#1d1d1f] mt-3">This playlist is empty</h2>
+            <p className="text-sm text-[#7a7a7a] mt-1 max-w-xs">
               Find movies in the search page and use &ldquo;Add to Playlist&rdquo; to fill it up.
             </p>
             <Link

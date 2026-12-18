@@ -7,7 +7,7 @@ export function CardGridSkeleton({ className, count = 20 }: { className: string;
       {Array.from({ length: count }, (_, i) => (
         <div
           key={i}
-          className="w-full rounded-md lg:rounded-lg border border-gray-200 bg-white shadow-md overflow-hidden"
+          className="w-full rounded-xl lg:rounded-[18px] border border-[#e0e0e0] bg-white overflow-hidden"
         >
           <Skeleton className="w-full aspect-3/4 rounded-none" />
           <div className="p-1 lg:p-2 space-y-1.5">

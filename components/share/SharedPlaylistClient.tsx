@@ -32,12 +32,12 @@ export function SharedPlaylistClient() {
   if (isError || !shared) {
     return (
       <div className="w-full h-[calc(100vh-70px)] flex flex-col items-center justify-center text-center px-4">
-        <span className="material-symbols-outlined text-6xl text-gray-300">link_off</span>
-        <h1 className="text-2xl font-semibold text-gray-600 mt-2">Playlist not found</h1>
-        <p className="text-sm text-gray-400 mt-1">
+        <span className="material-symbols-outlined text-6xl text-[#d2d2d7]">link_off</span>
+        <h1 className="text-2xl font-semibold tracking-[-0.02em] text-[#1d1d1f] mt-2">Playlist not found</h1>
+        <p className="text-sm text-[#7a7a7a] mt-1">
           This share link is invalid or has been revoked.
         </p>
-        <Link href="/" className="text-sm font-semibold text-gray-800 hover:text-black hover:underline mt-4">
+        <Link href="/" className="text-sm font-semibold text-[#0066cc] hover:underline mt-4">
           Go to MovieMania
         </Link>
       </div>
@@ -63,22 +63,21 @@ export function SharedPlaylistClient() {
             <div className="absolute inset-0 bg-black/45" />
           </div>
         ) : (
-          <div className="w-full h-[26vh] md:h-[34vh] bg-gradient-to-br from-gray-200 to-gray-300" />
+          <div className="w-full h-[26vh] md:h-[34vh] bg-[#272729]" />
         )}
 
         <div className="relative z-10 -mt-20 md:-mt-28 mx-auto max-w-6xl px-4 md:px-8">
-          <div className="relative rounded-xl shadow-xl ring-1 ring-black/10 bg-white mt-4 overflow-hidden p-5 md:p-6">
-            <div className="absolute top-0 right-0 left-0 h-1.5 bg-gray-900" />
+          <div className="relative rounded-[18px] border border-[#e0e0e0] bg-white mt-4 overflow-hidden p-5 md:p-6">
             <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-gray-500">public</span>
-              <h1 className="text-2xl md:text-3xl text-gray-900 font-nunito font-extrabold truncate">
+              <span className="material-symbols-outlined text-[#0066cc]">public</span>
+              <h1 className="text-2xl md:text-3xl text-[#1d1d1f] font-semibold tracking-[-0.02em] truncate">
                 {playlist.name}
               </h1>
             </div>
             {playlist.description && (
-              <p className="text-sm text-gray-500 mt-1">{playlist.description}</p>
+              <p className="text-sm text-[#7a7a7a] mt-1">{playlist.description}</p>
             )}
-            <p className="text-xs text-gray-400 font-medium mt-2 flex items-center gap-1.5">
+            <p className="text-xs text-[#7a7a7a] font-normal mt-2 flex items-center gap-1.5">
               <span className="material-symbols-outlined text-sm">share</span>
               Shared playlist · {items.length} {items.length === 1 ? "title" : "titles"}
             </p>
@@ -96,8 +95,8 @@ export function SharedPlaylistClient() {
           </div>
         ) : (
           <div className="w-full py-16 flex flex-col items-center justify-center text-center">
-            <span className="material-symbols-outlined text-5xl text-gray-300">playlist_play</span>
-            <h2 className="text-lg font-semibold text-gray-600 mt-3">This playlist is empty</h2>
+            <span className="material-symbols-outlined text-5xl text-[#d2d2d7]">playlist_play</span>
+            <h2 className="text-lg font-semibold tracking-[-0.02em] text-[#1d1d1f] mt-3">This playlist is empty</h2>
           </div>
         )}
       </div>
