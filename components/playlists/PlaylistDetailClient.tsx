@@ -244,7 +244,7 @@ export function PlaylistDetailClient() {
               Cancel
             </Button>
             <Button variant="danger" onPress={handleDelete} isPending={isDeleting}>
-              {isDeleting && <Spinner size="sm" color="current" />}
+              {isDeleting ? <Spinner size="sm" color="current" /> : <Trash2 className="w-4 h-4" />}
               Delete
             </Button>
           </div>

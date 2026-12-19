@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { AlertCircle, SearchX } from "lucide-react";
+import { AlertCircle, Film, LayoutGrid, RotateCw, SearchX, Tv } from "lucide-react";
 
 import { SmallMovieCard } from "@/components/SmallMovieCard";
 import { CardGridSkeleton } from "@/components/ui/CardGridSkeleton";
@@ -11,9 +11,9 @@ import { Button } from "@/components/ui/Button";
 import { Search } from "@/components/ui/Search";
 
 const MEDIA_FILTERS = [
-  { value: "all", label: "All" },
-  { value: "movie", label: "Movies" },
-  { value: "tv", label: "TV Series" },
+  { value: "all", label: "All", icon: <LayoutGrid className="w-4 h-4" /> },
+  { value: "movie", label: "Movies", icon: <Film className="w-4 h-4" /> },
+  { value: "tv", label: "TV Series", icon: <Tv className="w-4 h-4" /> },
 ];
 
 const SUGGESTED_SEARCHES = [
@@ -84,6 +84,7 @@ export function SearchClient() {
                 onClick={() => setMediaFilter(filter.value)}
                 varient={mediaFilter === filter.value ? "primary" : "outline"}
                 size="sm"
+                icon={filter.icon}
               >
                 {filter.label}
               </Button>
@@ -119,6 +120,7 @@ export function SearchClient() {
               onClick={() => refetch()}
               className="mt-2"
               size="lg"
+              icon={<RotateCw className="w-5 h-5" />}
             >
               Try again
             </Button>

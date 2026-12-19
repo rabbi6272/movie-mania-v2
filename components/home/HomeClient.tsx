@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { Bookmark, Eye, Film, LayoutGrid, Tv } from "lucide-react";
 
 import { useMovieStore } from "@/store/store";
 import { useAuth } from "@/hooks/useAuth";
@@ -78,30 +79,35 @@ export function HomeClient({ trending }: { trending: React.ReactNode }) {
         <Button
           onClick={() => setategoryFilter("all")}
           varient={categoryFilter === "all" ? "primary" : "secondary"}
-          size="sm">
+          size="sm"
+          icon={<LayoutGrid className="w-4 h-4" />}>
           All
         </Button>
         <Button
           varient={categoryFilter === "wantToWatch" ? "primary" : "secondary"}
           size="sm"
+          icon={<Bookmark className="w-4 h-4" />}
           onClick={() => setategoryFilter("wantToWatch")}>
           Want to Watch
         </Button>
         <Button
           varient={categoryFilter === "watched" ? "primary" : "secondary"}
           size="sm"
+          icon={<Eye className="w-4 h-4" />}
           onClick={() => setategoryFilter("watched")}>
           Watched
         </Button>
         <Button
           varient={mediaTypeFilter.includes("movie") ? "primary" : "secondary"}
           size="sm"
+          icon={<Film className="w-4 h-4" />}
           onClick={() => toggleMediaType("movie")}>
           Movie
         </Button>
         <Button
           varient={mediaTypeFilter.includes("tv") ? "primary" : "secondary"}
           size="sm"
+          icon={<Tv className="w-4 h-4" />}
           onClick={() => toggleMediaType("tv")}>
           Tv Series
         </Button>

@@ -1,4 +1,4 @@
-import { BookmarkPlus } from "lucide-react";
+import { BookmarkPlus, Search } from "lucide-react";
 import { Button } from "../ui/Button";
 
 export function EmptyLibrary() {
@@ -14,6 +14,7 @@ export function EmptyLibrary() {
 			<Button
 				href="/search"
 				className="mt-6"
+				icon={<Search className="w-4 h-4" />}
 			>
 				Browse movies
 			</Button>

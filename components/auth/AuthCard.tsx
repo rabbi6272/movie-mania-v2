@@ -15,7 +15,7 @@ import {
 } from "@heroui/react";
 
 import { Button } from "@/components/ui/Button";
-import { Eye, EyeOff } from "lucide-react";
+import { ArrowRight, Eye, EyeOff } from "lucide-react";
 
 const linkClass = linkVariants().base();
 
@@ -55,6 +55,7 @@ export function AuthCard({
             {children}
             <Button size="md" className="w-full mt-1 font-semibold" loading={isLoading}>
               {submitLabel}
+              <ArrowRight className="w-4 h-4" />
             </Button>
           </Form>
 

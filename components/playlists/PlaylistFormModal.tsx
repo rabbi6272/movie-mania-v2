@@ -2,6 +2,7 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { Button, Input, Label, Spinner, TextArea } from "@heroui/react";
+import { Check } from "lucide-react";
 
 import { ModalShell } from "./ModalShell";
 
@@ -94,7 +95,7 @@ export function PlaylistFormModal({
             Cancel
           </Button>
           <Button type="submit" isPending={isSubmitting}>
-            {isSubmitting && <Spinner size="sm" color="current" />}
+            {isSubmitting ? <Spinner size="sm" color="current" /> : <Check className="w-4 h-4" />}
             {submitLabel}
           </Button>
         </div>

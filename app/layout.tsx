@@ -5,6 +5,7 @@ import { Toaster } from "react-hot-toast";
 import Link from "next/link";
 import { Analytics } from "@vercel/analytics/next";
 
+import { inter, nunito } from "@/app/ui/fonts";
 import Navbar from "@/components/navbar";
 import Providers from "@/components/Providers";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -88,7 +89,7 @@ const organizationJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${nunito.variable} ${inter.variable}`}>
       <body
         className="font-sans antialiased bg-[#f5f5f7] text-[#1d1d1f]"
       >

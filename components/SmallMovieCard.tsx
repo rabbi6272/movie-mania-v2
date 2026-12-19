@@ -19,7 +19,7 @@ export const SmallMovieCard = memo(function SmallMovieCard({
   return (
     <Link
       href={detailPath}
-      className="h-auto w-full mx-auto rounded-xl lg:rounded-[18px] border border-[#e0e0e0] hover:border-[#0066cc]/45 flex flex-col cursor-pointer bg-white transition-colors duration-200 overflow-hidden group animate-fadeIn"
+      className="h-auto w-full mx-auto rounded-md border border-[#e0e0e0] hover:border-[#0066cc]/45 flex flex-col cursor-pointer bg-white transition-colors duration-200 overflow-hidden group animate-fadeIn"
       style={{ animationDelay: `${index * 15}ms` }}
     >
       <div className="relative w-full aspect-3/4 overflow-hidden bg-[#f5f5f7]">
@@ -61,7 +61,7 @@ export const SmallMovieCard = memo(function SmallMovieCard({
           {year}
           {movie.vote_average > 0 && (
             <span className="flex items-center justify-center gap-0.5 bg-[#f5f5f7] text-[#1d1d1f] px-1.5 py-0.5 rounded-full font-semibold">
-              <Star className="w-3 h-3 fill-current text-[#1d1d1f]" />
+              <Star className="w-3 h-3 fill-current text-yellow-500" />
               {movie.vote_average.toFixed(1)}
             </span>
           )}</p>

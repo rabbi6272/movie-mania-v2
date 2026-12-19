@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Library } from "lucide-react";
+import { Library, Plus } from "lucide-react";
 
 import { getPlaylists, getPlaylistItems } from "@/hooks/usePlaylistServices";
 import type { PlaylistItem } from "@/types/playlist";
@@ -60,7 +60,7 @@ export function PlaylistSection({ userID }: { userID: string | null }) {
           My Playlists
         </h2>
 
-        <Button varient="primary" onClick={() => setIsCreateOpen(true)} size="md">
+        <Button varient="primary" onClick={() => setIsCreateOpen(true)} size="md" icon={<Plus className="w-4 h-4" />}>
           <span className="hidden sm:inline">Create Playlist</span>
           <span className="sm:hidden">Create</span>
         </Button>
@@ -81,6 +81,7 @@ export function PlaylistSection({ userID }: { userID: string | null }) {
             onClick={() => setIsCreateOpen(true)}
             size="md"
             className="mt-3"
+            icon={<Plus className="w-4 h-4" />}
           >
             Create your first playlist
           </Button>
