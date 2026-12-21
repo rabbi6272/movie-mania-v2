@@ -18,7 +18,7 @@ function CardList({ movies }: { movies: Movie[] }) {
   return (
     <div className="flex gap-3 overflow-x-auto pb-4 scrollbar-hide">
       {movies.map((movie, index) => (
-        <div key={movie.tmdbId} className="shrink-0 w-38.75">
+        <div key={movie.tmdbId} className="shrink-0 w-28 md:w-38.75">
           <SmallMovieCard movie={movie} index={index} />
         </div>
       ))}
