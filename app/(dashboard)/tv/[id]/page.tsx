@@ -39,7 +39,7 @@ export default async function TVDetailPage({ params }: PageProps) {
       {jsonLd.map((data, index) => (
         <JsonLd key={index} data={data} />
       ))}
-      <SeparateMoviePage contentId={String(id)} mediaType="tv" />
+      <SeparateMoviePage contentId={String(id)} mediaType="tv" initialData={detail ?? undefined} />
     </>
   );
 }

@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useCallback } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Bookmark, Eye, Film, LayoutGrid, Tv } from "lucide-react";
 
@@ -26,11 +26,11 @@ export function HomeClient({ trending }: { trending: React.ReactNode }) {
     staleTime: 2 * 60 * 1000,
   });
 
-  const toggleMediaType = (type: "movie" | "tv") => {
+  const toggleMediaType = useCallback((type: "movie" | "tv") => {
     setMediaTypeFilter((prev) =>
       prev.includes(type) ? prev.filter((t) => t !== type) : [...prev, type]
     );
-  };
+  }, []);
 
   const filteredMovies = useMemo(() => {
     let result = savedMovies;
@@ -49,6 +49,11 @@ export function HomeClient({ trending }: { trending: React.ReactNode }) {
 
     return result ?? [];
   }, [categoryFilter, mediaTypeFilter, savedMovies]);
+
+  const watchedCount = useMemo(
+    () => savedMovies?.filter((movie) => movie.watched === true).length || 0,
+    [savedMovies],
+  );
 
   useEffect(() => {
     if (savedMovies) {
@@ -71,7 +76,6 @@ export function HomeClient({ trending }: { trending: React.ReactNode }) {
     )
   }
 
-  const watchedCount = savedMovies?.filter((movie) => movie.watched === true).length || 0;
   return (
     <>
       <h1 className="sr-only">Your MovieMania watchlist</h1>
@@ -128,7 +132,7 @@ export function HomeClient({ trending }: { trending: React.ReactNode }) {
             <div className="w-full grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10 gap-1 md:gap-2 xl:gap-3 px-2 md:px-4">
               {filteredMovies?.map((movie, index) => (
                 <SmallMovieCard
-                  key={index || movie.tmdbId || movie.id}
+                  key={movie.id}
                   movie={movie}
                   index={index}
                 />

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, ViewTransition } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 
@@ -61,7 +61,11 @@ function DetailSkeleton() {
   );
 }
 
-export function SeparateMoviePage({ contentId, mediaType = "movie" }) {
+export function SeparateMoviePage({
+  contentId,
+  mediaType = "movie",
+  initialData,
+}: { contentId: string; mediaType?: "movie" | "tv"; initialData?: any }) {
   const [isLoading, setIsLoading] = useState(false);
   const [isLoading2, setIsLoading2] = useState(false);
   const [showTrailer, setShowTrailer] = useState(false);
@@ -88,6 +92,7 @@ export function SeparateMoviePage({ contentId, mediaType = "movie" }) {
     queryFn: () =>
       mediaType === "tv" ? getTVDetails(contentId) : getMovieDetails(contentId),
     enabled: shouldFetch,
+    initialData,
     staleTime: 30 * 60 * 1000,
   });
 
@@ -111,8 +116,10 @@ export function SeparateMoviePage({ contentId, mediaType = "movie" }) {
     (v) => v.type === "Trailer" && v.site === "YouTube"
   )?.key || content.videos?.results?.[0]?.key || null;
 
-  const similarMovies = content.similar?.results?.slice(0, 15).map(normalizeMovieForCard) || [];
-  const recommendedMovies = content.recommendations?.results?.slice(0, 15).map(normalizeMovieForCard) || [];
+  // TMDB detail and similar results carry no media_type, so take it from the route
+  const toCard = (item) => ({ ...normalizeMovieForCard(item), media_type: item.media_type || mediaType });
+  const similarMovies = content.similar?.results?.slice(0, 15).map(toCard) || [];
+  const recommendedMovies = content.recommendations?.results?.slice(0, 15).map(toCard) || [];
 
   const creator = mediaType === "tv"
     ? content.created_by?.map((c) => c.name).join(", ")
@@ -123,6 +130,7 @@ export function SeparateMoviePage({ contentId, mediaType = "movie" }) {
 
   const playlistItem = {
     ...normalizeMovieForMinimal(content),
+    media_type: mediaType,
   };
 
   function handleOpenPlaylistModal() {
@@ -163,6 +171,7 @@ export function SeparateMoviePage({ contentId, mediaType = "movie" }) {
       } else {
         const movieData = {
           ...normalizeMovieForMinimal(content),
+          media_type: mediaType,
           watched: false,
         };
         const { success, message } = await addMovie(movieData, userID);
@@ -210,6 +219,7 @@ export function SeparateMoviePage({ contentId, mediaType = "movie" }) {
       } else {
         const movieData = {
           ...normalizeMovieForMinimal(content),
+          media_type: mediaType,
           watched: true,
         };
         const { success, message } = await addMovie(movieData, userID);
@@ -304,6 +314,7 @@ export function SeparateMoviePage({ contentId, mediaType = "movie" }) {
         <div className="flex flex-col md:flex-row gap-6 md:gap-8 lg:gap-10">
           {/* Poster */}
           <div className="w-54 md:w-60 lg:w-68 shrink-0 mx-auto md:mx-0">
+            <ViewTransition name={`poster-${mediaType}-${contentId}`} share="auto" default="none">
             <div className="relative md:sticky md:top-0 aspect-2/3 rounded-[18px] overflow-hidden shadow-[3px_5px_30px_0_rgba(0,0,0,0.22)] ring-1 ring-black/8">
               {posterURL ? (
                 <Image
@@ -320,6 +331,7 @@ export function SeparateMoviePage({ contentId, mediaType = "movie" }) {
                 </div>
               )}
             </div>
+            </ViewTransition>
           </div>
 
           {/* Info */}
