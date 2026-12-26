@@ -4,13 +4,13 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import { FileTrigger } from "react-aria-components";
 import { Avatar, Card, Form, Separator, Spinner } from "@heroui/react";
-import { Camera } from "lucide-react";
+import { Camera, Trash2 } from "lucide-react";
 
 import { auth } from "@/utils/firebaseConfig";
 import { useAuth } from "@/hooks/useAuth";
 import { getAllMovies } from "@/hooks/useMoviesServices";
 import { getPlaylists } from "@/hooks/usePlaylistServices";
-import { getAvatar, saveAvatar } from "@/hooks/useProfileServices";
+import { deleteAvatar, getAvatar, saveAvatar } from "@/hooks/useProfileServices";
 
 import { AuthTextField } from "@/components/auth/AuthCard";
 import { Button } from "@/components/ui/Button";
@@ -19,7 +19,7 @@ import { getAvatarColor, getInitials } from "@/components/UserAvatar";
 export function ProfileClient() {
   const { user, userID, updateDisplayName, isLoading } = useAuth();
   const [authReady, setAuthReady] = useState(false);
-  const [isUploading, setIsUploading] = useState(false);
+  const [isPhotoSaving, setIsPhotoSaving] = useState(false);
   const queryClient = useQueryClient();
   const [editedName, setEditedName] = useState<string | null>(null);
 
@@ -80,14 +80,27 @@ export function ProfileClient() {
   async function handlePhotoSelect(files: FileList | null) {
     if (!files?.length) return;
     try {
-      setIsUploading(true);
+      setIsPhotoSaving(true);
       const newAvatar = await saveAvatar(userID, files[0]);
       queryClient.setQueryData(["avatar", userID], newAvatar);
       toast.success("Photo updated");
     } catch (error) {
       toast.error(error.message);
     } finally {
-      setIsUploading(false);
+      setIsPhotoSaving(false);
+    }
+  }
+
+  async function handlePhotoRemove() {
+    try {
+      setIsPhotoSaving(true);
+      await deleteAvatar(userID);
+      queryClient.setQueryData(["avatar", userID], null);
+      toast.success("Photo removed");
+    } catch (error) {
+      toast.error(error.message);
+    } finally {
+      setIsPhotoSaving(false);
     }
   }
 
@@ -119,17 +132,24 @@ export function ProfileClient() {
 
         <Card.Content>
           <div className="flex flex-col items-center gap-3 mb-4">
-            <Avatar className="w-20 h-20 text-2xl">
+            <Avatar className="w-30 h-30 rounded-full text-2xl">
               {avatarSrc && <Avatar.Image src={avatarSrc} alt="Your profile photo" className="object-cover" />}
               <Avatar.Fallback className={`${getAvatarColor("")} text-white font-semibold`}>
                 {getInitials(user.displayName, user.email)}
               </Avatar.Fallback>
             </Avatar>
-            <FileTrigger acceptedFileTypes={["image/*"]} onSelect={handlePhotoSelect}>
-              <Button type="button" varient="secondary" size="sm" icon={<Camera className="w-4 h-4" />} loading={isUploading}>
-                {avatarSrc ? "Change photo" : "Upload photo"}
-              </Button>
-            </FileTrigger>
+            <div className="flex flex-wrap justify-center gap-2">
+              <FileTrigger acceptedFileTypes={["image/*"]} onSelect={handlePhotoSelect}>
+                <Button type="button" varient="secondary" size="sm" icon={<Camera className="w-4 h-4" />} loading={isPhotoSaving}>
+                  {avatarSrc ? "Change photo" : "Upload photo"}
+                </Button>
+              </FileTrigger>
+              {avatar && (
+                <Button type="button" varient="danger-soft" size="sm" icon={<Trash2 className="w-4 h-4" />} onClick={handlePhotoRemove} loading={isPhotoSaving}>
+                  Remove photo
+                </Button>
+              )}
+            </div>
           </div>
 
           <Form onSubmit={handleSubmit} className="flex flex-col gap-4">

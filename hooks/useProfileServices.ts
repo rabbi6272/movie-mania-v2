@@ -1,4 +1,4 @@
-import { doc, getDoc, setDoc } from "firebase/firestore";
+import { deleteDoc, doc, getDoc, setDoc } from "firebase/firestore";
 import { db } from "@/utils/firebaseConfig";
 
 const AVATAR_SIZE = 256;
@@ -46,4 +46,14 @@ export async function saveAvatar(userID: string, file: File) {
     throw new Error("Could not save your photo. Please try again.");
   }
   return avatar;
+}
+
+// Remove the user's uploaded avatar
+export async function deleteAvatar(userID: string) {
+  try {
+    await deleteDoc(doc(db, "profiles", userID));
+  } catch (error) {
+    console.error(error);
+    throw new Error("Could not remove your photo. Please try again.");
+  }
 }
