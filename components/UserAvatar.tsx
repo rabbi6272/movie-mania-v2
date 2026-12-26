@@ -1,10 +1,12 @@
 "use client";
 import { useMemo } from "react";
 import { useRouter } from "next/navigation";
+import { useQuery } from "@tanstack/react-query";
 import { Avatar, Button, Dropdown } from "@heroui/react";
 import { LogIn, LogOut, User } from "lucide-react";
 
 import { useAuth } from "@/hooks/useAuth";
+import { getAvatar } from "@/hooks/useProfileServices";
 
 const AVATAR_COLORS = [
   "bg-blue-500",
@@ -19,7 +21,7 @@ const AVATAR_COLORS = [
   "bg-amber-500",
 ];
 
-function getInitials(
+export function getInitials(
   displayName,
   email
 ) {
@@ -41,7 +43,7 @@ function getInitials(
   return null;
 }
 
-function getAvatarColor(value) {
+export function getAvatarColor(value) {
   let hash = 0;
   for (let i = 0; i < value.length; i++) {
     hash = value.charCodeAt(i) + ((hash << 5) - hash);
@@ -64,7 +66,13 @@ export function UserAvatar({
   email = null,
 }) {
   const router = useRouter();
-  const { user, isAuthenticated, logout } = useAuth();
+  const { user, userID, isAuthenticated, logout } = useAuth();
+  const { data: avatar } = useQuery({
+    queryKey: ["avatar", userID],
+    queryFn: () => getAvatar(userID),
+    enabled: !!userID,
+  });
+  const avatarSrc = avatar ?? user?.photoURL;
 
   const initials = useMemo(
     () => getInitials(displayName || user?.displayName, email),
@@ -75,14 +83,13 @@ export function UserAvatar({
 
   const sizeClass = SIZE_CLASSES[size];
   const avatarAlt = displayName ?? email ?? "User avatar";
-  const itemClass = "px-4 py-2 text-md font-semibold text-gray-700 flex items-center gap-2 cursor-pointer";
+  const itemClass = "px-4 py-2 text-md font-bold text-gray-700 flex items-center gap-2 cursor-pointer";
   return (
-    // keyed: logging out swaps the item id while the menu is still mounted, and React Aria throws "Cannot change the id of an item"
     <Dropdown key={isAuthenticated ? "user" : "guest"}>
       {isAuthenticated ? (
         <Dropdown.Trigger aria-label="Account menu" className="grid place-items-center rounded-full cursor-pointer">
           <Avatar className={`${sizeClass} ${className}`}>
-            {user?.photoURL && <Avatar.Image src={user.photoURL} alt={avatarAlt} className="object-cover" />}
+            {avatarSrc && <Avatar.Image src={avatarSrc} alt={avatarAlt} className="object-cover" />}
             <Avatar.Fallback className={`${bgColor} text-white font-semibold`}>{initials}</Avatar.Fallback>
           </Avatar>
         </Dropdown.Trigger>
@@ -91,13 +98,19 @@ export function UserAvatar({
           <User className="w-5 h-5" />
         </Button>
       )}
-      <Dropdown.Popover className="min-w-30 lg:min-w-40">
-        <Dropdown.Menu onAction={(key) => (key === "logout" ? logout() : router.push("/login"))}>
+      <Dropdown.Popover className="min-w-30 lg:min-w-40 rounded-xl">
+        <Dropdown.Menu onAction={(key) => (key === "logout" ? logout() : router.push(`/${key}`))}>
           {isAuthenticated ? (
-            <Dropdown.Item id="logout" textValue="Logout" className={itemClass}>
-              <LogOut className="w-4 h-4" />
-              Logout
-            </Dropdown.Item>
+            <>
+              <Dropdown.Item id="profile" textValue="Profile" className={itemClass}>
+                <User className="w-4 h-4" />
+                Profile
+              </Dropdown.Item>
+              <Dropdown.Item id="logout" textValue="Logout" className={itemClass}>
+                <LogOut className="w-4 h-4" />
+                Logout
+              </Dropdown.Item>
+            </>
           ) : (
             <Dropdown.Item id="login" textValue="Login" className={itemClass}>
               <LogIn className="w-4 h-4" />

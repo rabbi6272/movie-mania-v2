@@ -776,6 +776,12 @@ body {
   opacity: 1;
 }
 
+@media (min-width: 1024px) {
+  .gnav-shell[data-scrolled="true"] .gnav-bar {
+    max-width: 920px;
+  }
+}
+
 /* an avatar is never "inactive", and it has no route of its own */
 .gnav-end {
   display: flex;

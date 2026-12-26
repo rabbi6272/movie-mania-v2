@@ -26,6 +26,16 @@ service cloud.firestore {
       allow read, write: if isOwnerOf(userId);
     }
 
+    // Profile photo, stored as a small JPEG data URL. Only its owner can see or change it.
+    match /profiles/{userId} {
+      allow get, delete: if isOwnerOf(userId);
+      allow create, update: if isOwnerOf(userId)
+        && request.resource.data.keys().hasOnly(['avatar'])
+        && request.resource.data.avatar is string
+        && request.resource.data.avatar.size() < 200000
+        && request.resource.data.avatar.matches('data:image/jpeg;base64,.*');
+    }
+
     // Share links: public read by exact token, writes only by the owner.
     match /shares/{token} {
       allow get: if true;

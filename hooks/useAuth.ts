@@ -112,6 +112,17 @@ export function useAuth() {
     }
   };
 
+  const updateDisplayName = async (displayName: string) => {
+    setIsLoading(true);
+    try {
+      await updateProfile(auth.currentUser, { displayName });
+      // Firebase mutates the same object, so copy it or the store sees no change
+      setUser({ ...auth.currentUser });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   const logout = async () => {
     await signOut(auth);
     setUser(null);
@@ -132,6 +143,7 @@ export function useAuth() {
     login,
     loginWithGoogle,
     logout,
+    updateDisplayName,
     isLoading,
   };
 }

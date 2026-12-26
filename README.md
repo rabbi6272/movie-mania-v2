@@ -51,6 +51,7 @@ Deliberate omissions:
 | `/share/[token]` | index, follow | playlist title/description/poster from Firestore |
 | `/login`, `/signup` | noindex, nofollow | own titles and descriptions |
 | `/playlists/[id]` | noindex, nofollow | private playlist shell |
+| `/profile` | noindex, nofollow | account page |
 | 404 | noindex | `app/not-found.tsx` |
 
 ### Detail pages
