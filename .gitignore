@@ -46,4 +46,4 @@ yarn.lock
 bun.lock
 
 .playwright*
-graphify*
+/graphify-out
